@@ -1,0 +1,7 @@
+---
+/** Results from the OpenG2G paper, not mine. */
+import d from '@data/post-openg2g.json';
+const names = ['No reaction', 'Simple rule', 'Learned by trying', 'Uses a model'], top = Math.max(...Object.values(d.violation).flat());
+---
+<table class="viol"><caption>How far the voltage went outside its limits, and for how long. Lower is better.</caption>
+{Object.entries(d.violation).sort((a, b) => +a[0] - +b[0]).map(([k, v]) => <tbody><tr><th colspan="2" scope="rowgroup" class="grp">Test network with {k} points</th></tr>{names.map((n, i) => <tr><th scope="row">{n}</th><td class="jb"><span>{v[i].toFixed(2)}</span><i class:list={{ none: i === 0 }} style={`--w:${(v[i] / top * 100).toFixed(1)}%`}></i></td></tr>)}</tbody>)}</table>

@@ -1,0 +1,78 @@
+---
+name: "GPU power simulator"
+title: "How much power will this model draw? Find out before you run it."
+description: "A simulator that predicts how much power a GPU will draw while it serves an LLM, second by second, before you run it. Tested blind on 42 real runs."
+order: 1
+plate: "llm-serving"
+sub: "Research at NYU"
+say: "Predicts how much power a GPU will draw while it serves an LLM, before you run it on real hardware."
+big: "2.4%"
+vs: "vs 6.0%"
+what: "Typical error on nine models it had never seen, next to the best existing method I compared it with."
+drawing: "simulator"
+caption: "Ninety real seconds of an H100 running Llama 3.1. Error is for energy above idle."
+next: "jobdx"
+nextName: "JobDx"
+nextButton: "See JobDx"
+---
+
+import BlindTests from '@/components/charts/BlindTests.astro';
+import ErrorBySize from '@/components/charts/ErrorBySize.astro';
+
+<Intro>
+
+Data centers have to plan for power before the hardware is in place. That’s hard with LLMs, because the draw keeps jumping. In one of my tests, the same GPU moved between 116 and 584 watts.
+
+At NYU I built a simulator that predicts it second by second, on a laptop, for a model it has never measured.
+
+<Fragment slot="result">
+<Result big="2.4%" vs="vs 6.0%">Typical error over 42 tests, next to the best existing method I compared it with. This counts the energy used on top of what an idle GPU draws.</Result>
+<Links />
+</Fragment>
+</Intro>
+
+## See all 42 tests
+
+<Lead>I locked each prediction, then ran the model on a real GPU for ten minutes. None of these models had been measured before. Pick any test, including the 11 that missed a check.</Lead>
+
+<BlindTests />
+
+<Note>Each number is the error in energy above idle. Minus means I predicted too little. The traffic is ten minutes of Microsoft’s public Azure LLM trace. Readings come from the GPU’s own energy counter, once a second. FP8 is a smaller number format that saves memory.</Note>
+
+<h2 id="how">How it works</h2>
+
+<Architecture id="simulator" first={3} />
+
+<Note>Forty minutes of A100 traffic takes about 40 to 75 seconds to simulate on one CPU core.</Note>
+
+## Where it helps most
+
+<Lead>The best existing method was fitted to one 8-billion-parameter model. It’s nearly as good as mine on models that size. The gap opens when the model is much smaller or larger.</Lead>
+
+<ErrorBySize />
+
+<Note>The other method is Vidur-Energy, which I refitted. It used my simulator’s timing, which helps it. If it’s allowed to measure the new model first, it ties with mine at 2.4%. I split the results by size after seeing them.</Note>
+
+## How I kept the test fair
+
+<Columns>
+<Point title="Predict first">I saved every prediction, with a fingerprint of the file, before opening the measurements.</Point>
+<Point title="Set the bar early">I chose four checks in advance: total energy, energy above idle, the shape of the curve, and step time. My goal was for 80% of tests to pass them all.</Point>
+<Point title="Report the miss">31 of 42 passed, or 74%, so it missed that goal. A second round with new models and new traffic passed 89 of 112, one short.</Point>
+</Columns>
+
+## The mistake that taught me most
+
+<Columns two>
+<Point title="11% too slow">My first H100 predictions made each step 11% too long. I had copied some small fixed costs from the A100, and on the newer card they were up to three times too slow.</Point>
+<Point title="Down to 1.4%">I measured those costs on the H100 itself and tested again on a card I hadn’t used. Turning off only that fix brought the error back, so I knew it was the cause.</Point>
+</Columns>
+
+## Where it falls short
+
+<Columns two>
+<Point title="The A100 is still hard">Only 5 of its 10 tests passed. I tried a fix on eight new models. It helped, from 8 passes to 15 out of 32, but that isn’t enough.</Point>
+<Point title="So is FP8">3 of the 10 FP8 tests passed. The simulator usually makes those steps too fast.</Point>
+<Point title="I trust the GPU’s own meter">I haven’t checked it against an outside power meter. Published tests put its error at about 5%, which is as wide as one of my checks. I also ran each test once.</Point>
+<Point title="One GPU, one kind of model">It doesn’t cover models split across several GPUs, mixture-of-experts models, or servers other than vLLM.</Point>
+</Columns>

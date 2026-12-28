@@ -1,0 +1,22 @@
+---
+/** Big numbers count up once when they come into view. Text like "Canary first" is left alone. */
+---
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const el = e.target as HTMLElement, full = el.textContent!, m = full.match(/^(\D*)(\d+(?:\.\d+)?)(\D*)$/)!, to = +m[2], digits = (m[2].split('.')[1] ?? '').length, t0 = performance.now();
+      // Screen readers get the real number, and the space is held so nothing next to it moves.
+      const live = document.createElement('span'), real = document.createElement('span');
+      live.setAttribute('aria-hidden', 'true'); live.style.cssText = `display:inline-block;min-width:${el.getBoundingClientRect().width}px`;
+      real.textContent = full; real.className = 'sr'; el.replaceChildren(live, real);
+      const step = (now: number) => {
+        const t = Math.min(1, Math.max(0, (now - t0) / 900)), v = to * (1 - (1 - t) ** 3);
+        if (t < 1) { live.textContent = m[1] + v.toFixed(digits) + m[3]; requestAnimationFrame(step); } else el.textContent = full;
+      };
+      step(t0);
+    }), { threshold: .9 });
+    document.querySelectorAll('[data-count]').forEach((el) => { if (/^\D*\d+(\.\d+)?\D*$/.test(el.textContent!)) io.observe(el); });
+  }
+</script>

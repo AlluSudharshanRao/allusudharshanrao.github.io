@@ -1,0 +1,104 @@
+---
+name: "Passage search"
+title: "Finding the right passage among 8.8 million."
+description: "How I trained a small model to rank passages better, and built an index that searches 8.8 million of them in 12.6 milliseconds."
+order: 3
+plate: "search"
+sub: "Search over 8.8 million passages"
+say: "I trained a small model to rank results 59% better than before, then built an index that makes search fast."
+big: "12.6 ms"
+vs: "vs 548 ms"
+what: "95% of searches finish within this time, next to exact search, while keeping 99% of its recall."
+drawing: "search"
+caption: "Shown four times slower than real life. Speed was measured with the published e5-small-v2 model, not the one I trained."
+code: "https://github.com/AlluSudharshanRao/learning-to-rank-retrieval-system"
+next: "multi-tone"
+nextName: "Multi-Tone"
+nextButton: "See Multi-Tone"
+---
+
+import MislabelledExample from '@/components/charts/MislabelledExample.astro';
+import SearchNumbers from '@/components/charts/SearchNumbers.astro';
+import SearchScores from '@/components/charts/SearchScores.astro';
+import SearchSpeed from '@/components/charts/SearchSpeed.astro';
+
+<Intro>
+
+A search system has two jobs: put the best answer near the top, and do it quickly. I worked on both.
+
+I trained a small language model to rank passages better, then built and measured an index that finds them without checking all 8.8 million.
+
+<Fragment slot="result">
+<div class="pair">
+<Result big="+59%">Ranking score after my training, from 0.201 to 0.320.</Result>
+<Result big="43×">Faster search: 12.6 ms instead of 548 ms.</Result>
+</div>
+<Links code="https://github.com/AlluSudharshanRao/learning-to-rank-retrieval-system" />
+</Fragment>
+</Intro>
+
+## How a search works
+
+<Flow>
+<Step title="Your question" out>For example, “time zones arkansas”.</Step>
+<Step title="The model">Turns the question into numbers that stand for its meaning. **I trained this.**</Step>
+<Step title="The index">Finds the 1,000 passages with the closest meaning. **I built and measured this.**</Step>
+<Step title="The reranker" out>Reads the top 100 again and re-sorts them. This is a published model.</Step>
+</Flow>
+
+<Note>I measured these parts separately. They don’t run together as one service yet.</Note>
+
+<h2 id="how">The full system</h2>
+
+<Lead>It’s two projects in one. The first makes the answers better, the second makes them fast. I ran both on NYU’s computing cluster.</Lead>
+
+<Architecture id="search" first={3} />
+
+<Note>Dashed lines and boxes aren’t built yet.</Note>
+
+## How much speed is a missed answer worth?
+
+<Lead>The index follows links between similar passages and keeps a shortlist as it goes. A shorter list is faster, but it misses a few more answers. Move the slider to see what I measured.</Lead>
+
+<SearchSpeed />
+
+<Note>Measured on one CPU node with four threads, using the published e5-small-v2 model. Searches per second were measured in batches of 32. Times cover the search step only.</Note>
+
+<SearchNumbers />
+
+## Some of the “wrong” answers were right
+
+<Lead>To learn ranking, a model needs wrong answers to compare with the right one. The usual trick is to take passages that share the same keywords. Here is one from my training data.</Lead>
+
+<MislabelledExample />
+
+<Note>Text from the public MS MARCO dataset.</Note>
+
+<Lead spaced>A second model scored 16% of these “wrong” answers at least as high as a right one. So I used it to filter them out, and training started to work.</Lead>
+
+<SearchScores set="training" />
+
+<Note>The score is 1 when the right passage comes first, ½ when it comes second, and 0 below tenth place, averaged over 2,000 questions (MRR@10). I trained each version once, so the small gap between the last two could be chance.</Note>
+
+## How it did on the final test
+
+<Lead>I picked the version to use before looking at these answers, and only read them once.</Lead>
+
+<SearchScores set="final" />
+
+<Note>The gain from my training is 0.119, with a 95% range of 0.110 to 0.128. I didn’t train the reranker.</Note>
+
+## What I learned from the misses
+
+<Columns two>
+<Point title="Some passages can’t be found at all">I followed every link in the index and found 40,738 passages, about 0.5%, that no search can ever reach.</Point>
+<Point title="But that wasn’t the main problem">The widest shortlist missed 13 right answers that a full check finds. Only 4 were unreachable. The missed answers typically had 4 links leading to them, against 24 for answers that every search found. The next step is a better-connected index.</Point>
+</Columns>
+
+## Where it falls short
+
+<Columns two>
+<Point title="The authors’ model still ranks better">Their own trained version scores 0.352 and mine 0.320. They used more training data. Mine only passes theirs with a reranker added.</Point>
+<Point title="The two halves haven’t met">I tested ranking with a full check, and speed with the published model. I haven’t measured my trained model in the fast index.</Point>
+<Point title="It isn’t a live service">Everything was measured offline. A real search would also need time to read the question and send the answer back.</Point>
+</Columns>

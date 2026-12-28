@@ -1,0 +1,25 @@
+---
+/** Ring all-reduce with four GPUs, computed here. Without JavaScript all seven tables are listed. */
+const N = 4, start = [[1, 2, 3, 4], [2, 0, 1, 3], [4, 1, 2, 0], [3, 3, 0, 1]];
+const total = start[0].map((_, p) => start.reduce((a, g) => a + g[p], 0));
+let state = start.map((r) => [...r]);
+const frames = [{ cells: state, hit: new Set<string>(), note: 'Each GPU has its own numbers. They need to end up with the totals.' }];
+for (let s = 0; s < 2 * (N - 1); s++) {
+  const adding = s < N - 1, next = state.map((r) => [...r]), hit = new Set<string>();
+  for (let i = 0; i < N; i++) { const p = (((i - s) % N) + N) % N, j = (i + 1) % N; hit.add(`${j},${p}`); next[j][p] = adding ? state[j][p] + state[i][p] : state[i][p]; }
+  state = next;
+  frames.push({ cells: state, hit, note: adding ? (s < N - 2 ? 'Each GPU passes one piece to the next, which adds it to its own.' : 'One more pass. Now every GPU holds one finished total.') : (s < 2 * N - 3 ? 'Now they pass the finished totals along. The next GPU just copies them.' : 'Done. All four GPUs hold the same totals.') });
+}
+if (state.some((r) => r.join() !== total.join())) throw new Error('The ring did not end with the totals');
+---
+<div class="ring"><ol>{frames.map((f, k) => <li><p><b>{k === 0 ? 'Start' : `Step ${k} of ${frames.length - 1}`}.</b> {f.note}</p>
+<table><thead><tr><th scope="col"><span class="sr">GPU</span></th>{[...'ABCD'].map((p) => <th scope="col">Piece {p}</th>)}</tr></thead>
+<tbody>{f.cells.map((r, i) => <tr><th scope="row">GPU {i + 1}</th>{r.map((v, p) => <td class:list={{ hit: f.hit.has(`${i},${p}`), done: k > 2 && v === total[p] }}>{v}</td>)}</tr>)}</tbody></table></li>)}</ol>
+<div class="step" hidden><button type="button" data-d="-1">Back</button><button type="button" data-d="1">Next step</button></div></div>
+<script>
+  const box = document.querySelector('.ring')!, ol = box.querySelector('ol')!, items = [...ol.children], bar = box.querySelector<HTMLElement>('.step')!, [back, next] = bar.children;
+  let at = 0;
+  const show = () => { items.forEach((x, i) => x.classList.toggle('on', i === at)); back.setAttribute('aria-disabled', String(at === 0)); next.textContent = at === items.length - 1 ? 'Start again' : 'Next step'; };
+  ol.classList.add('live'); ol.setAttribute('aria-live', 'polite'); bar.hidden = false; show();
+  bar.addEventListener('click', (e) => { const d = +((e.target as HTMLElement).dataset.d ?? 0); if (!d || (d < 0 && at === 0)) return; at = (at + d) % items.length; show(); });
+</script>

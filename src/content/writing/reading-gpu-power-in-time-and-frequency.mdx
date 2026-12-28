@@ -1,0 +1,72 @@
+---
+title: "Reading GPU power in time and frequency"
+description: "The same ten minutes of GPU power can look calm or wild. It depends on how you read the meter."
+topic: "GPUs"
+date: 2026-12-26
+order: 4
+plate: "gpu"
+summary: "A power chart shows when something happened. A spectrum shows how often. I use my own recordings to show what each one hides."
+ask: "Measuring power on other hardware? I’d like to compare."
+---
+
+import AverageKeeps from '@/components/charts/AverageKeeps.astro';
+import Spectra from '@/components/charts/Spectra.astro';
+import TwoReadings from '@/components/charts/TwoReadings.astro';
+import WindowTable from '@/components/charts/WindowTable.astro';
+
+<Lede>The same ten minutes of GPU power can look calm or wild. It depends on how you read the meter.</Lede>
+
+I used a recording of an H100 answering 1,434 LLM requests, the same one as in [my post about LLM servers](/writing/what-an-llm-server-does-to-a-gpu/).
+
+## One meter, two readings
+
+NVIDIA’s own meter gives you a new value ten times a second. It comes in two kinds. One is a **snapshot** of a few hundredths of a second. The other is an **average** of the last full second.
+
+<Figure caption="Twenty seconds around the highest reading of the run."><TwoReadings /></Figure>
+
+Over the whole run, the snapshots reached 948 watts, on a card with a 700 watt limit. The average never went above 556. About 4% of the snapshots were over the limit, and none of the averages were.
+
+Both are right. Their means over ten minutes are almost the same, 465 and 470 watts. They just answer different questions.
+
+It’s easy to use the average without knowing. I tested six types of NVIDIA GPU, and on five of them the usual power call returns the one-second average. Only the A100 gave the snapshot.
+
+## The longer you average, the calmer it looks
+
+I took the same run and averaged it over longer and longer windows.
+
+<Figure caption="From the GPU’s energy counter, over the full ten minutes."><WindowTable /></Figure>
+
+If you read it once a minute, this GPU looks like a steady load between 386 and 490 watts. If you read it every second, it also drops to 117. So when someone shows you a power chart, first ask how long each point was averaged.
+
+## Frequency shows the rhythm
+
+A chart over time tells you when something happened. It’s not good at telling you how often things repeat. For that you can turn it into a spectrum. It splits the line into slow and fast swings, and shows how strong each one is.
+
+It’s easiest to see with a load that has a clear rhythm. On another H100, I switched heavy work on and off, once every 2.2 seconds.
+
+<Figure caption="Both spectra use the same scale and 17-second pieces. The server’s is an average over the whole run."><Spectra /></Figure>
+
+The on-and-off load has one tall group of bars at about 0.46 times a second, which is once every 2.2 seconds. That group holds 83% of the swing. The server has nothing like it. Requests come at random times, so its swings are spread over every speed.
+
+This matters most for training. Thousands of GPUs compute together and wait together, at every step, so the rhythm of one step can show up in a whole building. Meta wrote about swings of [tens of megawatts](https://arxiv.org/abs/2407.21783) while training Llama 3. I explain the waiting in [another post](/writing/why-distributed-training-waits-on-the-network/).
+
+## What the average hides
+
+A spectrum also shows what the one-second average takes away. I compared the two readings, speed by speed.
+
+<Figure caption="Size of the swings in the average, compared with the snapshots."><AverageKeeps /></Figure>
+
+Slow swings come through almost whole. Anything faster than once a second is nearly gone.
+
+## What even the snapshot misses
+
+Ten values a second can’t show anything that repeats more than five times a second. Each snapshot also covers only 25 to 40% of the time, so the meter doesn’t see everything in between. Faster changes can then show up as slower ones that aren’t really there. The fast end of my server’s spectrum may have some of that in it.
+
+These are also two recordings from two H100s, so I wouldn’t expect the exact numbers on another setup.
+
+## Which one to use
+
+- **For energy or cost**, use the energy counter, or the average. Bursts don’t change the total much.
+- **For limits**, look at the snapshots. The average can hide every burst.
+- **For rhythm**, use a spectrum of the snapshots.
+- **Always** write down which reading you used, and how often you took it.

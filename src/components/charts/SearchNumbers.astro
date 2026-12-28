@@ -1,0 +1,6 @@
+---
+import { settings } from '@/lib/search';
+---
+<details><summary>See all the numbers</summary><div class="scroll" tabindex="0" role="region" aria-label="All search speed numbers"><table class="nums">
+<thead><tr><th scope="col">Shortlist</th><th scope="col">95% finish within</th><th scope="col">Searches per second</th><th scope="col">Right answers in top 1,000</th><th scope="col">Ranking score</th></tr></thead>
+<tbody>{settings.map((s) => <tr><th scope="row">{s.name}</th><td>{s.ms}</td><td>{s.qps}</td><td>{s.found}</td><td>{s.mrr}</td></tr>)}</tbody></table></div></details>

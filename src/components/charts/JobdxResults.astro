@@ -1,0 +1,5 @@
+---
+import d from '@data/jobdx-results.json';
+---
+<table><thead><tr><th scope="col">31 cases, three runs each</th><th scope="col">Right first time</th><th scope="col">Wrong, and passed on</th></tr></thead>
+<tbody>{d.rows.map((r, i) => <tr class:list={{ me: i === 0 }}><th scope="row">{r.name}</th><td><span>{r.right}%</span><i style={`--w:${r.right}%`}></i></td><td><span>{r.wrong}%</span><i class="bad" style={`--w:${r.wrong}%`}></i></td></tr>)}</tbody></table>

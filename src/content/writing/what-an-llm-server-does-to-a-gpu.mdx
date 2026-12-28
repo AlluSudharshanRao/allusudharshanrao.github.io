@@ -1,0 +1,74 @@
+---
+title: "What an LLM server does to a GPU"
+description: "I recorded an H100 for ten minutes while it answered 1,434 requests. Most of the words were in the prompts, but reading them was a small part of the cost. Writing the answers took 88% of the energy."
+topic: "GPUs"
+date: 2026-12-26
+order: 1
+plate: "llm-serving"
+summary: "Follow a request from the moment it arrives to the power it makes the GPU draw. The drawing is eleven real seconds from one of my H100 runs."
+ask: "Seen something different on your GPUs? I’d like to hear about it."
+---
+
+import BatchTable from '@/components/charts/BatchTable.astro';
+import PromptScatter from '@/components/charts/PromptScatter.astro';
+import ServerTimeline from '@/components/charts/ServerTimeline.astro';
+import TokenSplit from '@/components/charts/TokenSplit.astro';
+
+<Lede>I recorded an H100 for ten minutes while it answered 1,434 requests. Most of the words were in the prompts, but reading them was a small part of the cost. Writing the answers took 88% of the energy.</Lede>
+
+The model was Llama 3.1 8B, running on vLLM. The timing and lengths of the requests came from a public trace of Microsoft’s Azure service. For each of about 84,000 steps, I logged when it started, when it ended, and which requests were in it. The GPU’s own energy counter ran the whole time.
+
+## A request has two parts
+
+First the server **reads** the prompt, all of it at once. Then it **writes** the answer one token at a time. A token is a word or a piece of one. Every new token takes another full pass through the model.
+
+<Figure caption="Eleven real seconds. The power falls to about 118 watts when there’s nothing to do, and comes back as soon as a request arrives."><ServerTimeline /></Figure>
+
+While it writes, the power stays almost flat at around 450 watts. Some prompts add a sharp jump on top. When the last answer finishes, it drops straight away.
+
+## Most words are read, but writing costs more
+
+People sent 1.66 million tokens and got 373,000 back. So 82% of the tokens were read, not written. Reading them took 6% of the time and 11% of the energy.
+
+<Figure caption="The energy split is an estimate. I fitted it to about 6,000 readings of the energy counter, and both halves of the run gave the same shares."><TokenSplit /></Figure>
+
+The reason is how the work is shaped. To write one token, the GPU has to pull almost the whole model out of its memory, about 15 GB, and then it does very little with it. To read a prompt, it pulls the model out once and uses it on every word.
+
+## Eight answers cost about the same as one
+
+If each step has to load the whole model anyway, you want as many people as possible sharing that step. This is what vLLM does. It lets new requests join the group between steps, instead of waiting for everyone to finish.
+
+<Figure caption="Middle values from steps that only wrote, with no prompt being read. Ten at once was rare, so that row rests on just 13 power readings."><BatchTable /></Figure>
+
+Going from one answer to eight made each step only 9% slower and raised the power by 5%. But each step now made eight tokens instead of one. The energy per token fell from 2.8 joules to 0.4, seven times less.
+
+This is also why power on its own can mislead you. A GPU at 445 watts and a GPU at 466 watts look the same on a dashboard. One of them is doing eight times the work.
+
+## One long prompt makes everyone wait
+
+Sharing has a catch. When a new prompt joins, everyone in the group waits for that step to finish. A normal step took 6.6 milliseconds. With a prompt of 4,000 tokens or more, it typically took 92.
+
+<Figure caption="Each dot is one of the 1,434 prompts."><PromptScatter /></Figure>
+
+For everyone else, that one step lasts as long as 14 normal ones. vLLM can cut long prompts into smaller pieces to soften this, but its limit in my run was 16,384 tokens per step, so no prompt was ever cut.
+
+These moments are also where the power jumps. This card is limited to 700 watts, yet short bursts reached 948. About 4% of the readings were over the limit. A chart that averages over a second would hide most of that.
+
+## Doing nothing still costs something
+
+Before the server started, the GPU drew 72 watts. With the model loaded and no requests, it drew 116.
+
+That matters when traffic is light. In a quieter test, with 16 requests spread over 57 seconds, the average was 141 watts. An idle GPU with the model loaded would have used 84% of that energy anyway.
+
+## What I take from this
+
+- Look at energy per token, not at watts.
+- Keep the group full. It’s the biggest saving here, and it hardly slows anyone down.
+- Watch the long prompts. They’re where people wait and where the power spikes.
+- Turn off or share servers that are mostly waiting.
+
+## What this doesn’t show
+
+This is one model, one H100 and one ten-minute run. The group never got bigger than 12, so I can’t say where the savings stop. A bigger model or longer prompts would change the numbers. The energy comes from the GPU’s own counter, and I haven’t checked that against an outside meter.
+
+I collected this to test a simulator that predicts the same power line without running the model. [See how close it gets.](/work/gpu-power-simulator/)

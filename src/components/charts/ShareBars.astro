@@ -1,0 +1,12 @@
+---
+/** Rows of stacked bars with their numbers. Used by TokenSplit and AnswerBars. */
+interface Props { names: string[]; colors: string[]; keys: string[]; phone: string[]; first: string; rows: { name: string; values: number[]; text: string[] }[] }
+const { names, colors, keys, phone, first, rows } = Astro.props;
+---
+<p class="keys">{keys.map((k, i) => <span><i class={colors[i]}></i>{k}</span>)}</p>
+<table class="sp">
+  <thead><tr><th scope="col">{first}</th><th scope="col"><span class="sr">Chart</span></th>{names.map((n) => <th scope="col">{n}</th>)}</tr></thead>
+  <tbody>{rows.map((r) => { const sum = r.values.reduce((a, b) => a + b, 0); return (
+    <tr><th scope="row">{r.name}</th><td><span class="bar">{r.values.map((v, i) => v > 0 && <i class={colors[i]} style={`--w:${(v / sum * 100).toFixed(2)}%`}></i>)}</span></td>{r.text.map((t, i) => <td class="n" data-name={phone[i]}>{t}</td>)}</tr>
+  ); })}</tbody>
+</table>

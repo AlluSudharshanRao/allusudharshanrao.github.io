@@ -1,0 +1,6 @@
+---
+import d from '@data/post-server.json';
+const rows = d.batch.filter((b) => [1, 2, 3, 4, 6, 8, 10].includes(b.n)), top = d.batch[0].j;
+---
+<table><thead><tr><th scope="col">Answers at once</th><th scope="col">Time per step</th><th scope="col">Power</th><th scope="col">Energy per token</th></tr></thead>
+<tbody>{rows.map((b) => <tr><th scope="row">{b.n}</th><td class="n">{b.ms.toFixed(1)} ms</td><td class="n">{b.w} W</td><td class="jb"><span>{b.j.toFixed(2)} J</span><i style={`--w:${(b.j / top * 100).toFixed(1)}%`}></i></td></tr>)}</tbody></table>

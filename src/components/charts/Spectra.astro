@@ -1,0 +1,10 @@
+---
+import d from '@data/post-time.json';
+import { both } from '@/lib/chart';
+import { powerLine, spectrum } from '@/lib/power-chart';
+const work = both((w) => powerLine(w, { series: [{ name: 'p', points: d.square.trace }], H: [210, 210], top: 1000, gap: 500, end: 17, at: [0, 5, 10, 17], label: 'Work switched on and off. Power goes between about 120 and 800 watts, eight times in 17 seconds.' }))
+  + both((w) => spectrum(w, d.square.hz, d.square.share, 'Nearly all the swing is close to 0.46 times a second.'));
+const server = both((w) => spectrum(w, d.square.hz, d.serve16.share, 'The swing is spread over all speeds. No bar is higher than 6 percent.'));
+---
+<p class="cap">Work switched on and off</p><Fragment set:html={work} />
+<p class="cap">The LLM server</p><Fragment set:html={server} />

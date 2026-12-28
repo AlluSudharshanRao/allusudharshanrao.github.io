@@ -1,0 +1,11 @@
+---
+/** A sketch, not data: one training step on four GPUs, one of them slow. */
+import { both, svg } from '@/lib/chart';
+const draw = (wide: boolean) => {
+  const W = wide ? 760 : 350, L = 58, w = W - 6 - L, end = .7;
+  return svg(wide, W, 120, 'Four GPUs in one training step. GPU 3 takes longer to compute, so the other three wait before all four can share.', [.46, .48, .7, .45].map((v, i) => { const y = 4 + i * 30; return `<text x="0" y="${y + 15}">GPU ${i + 1}</text><rect class="o" x="${L}" y="${y}" width="${(w * v).toFixed(0)}" height="20" rx="4"/>`
+    + (v < end ? `<rect class="w" x="${(L + w * v + 2).toFixed(0)}" y="${y + .75}" width="${(w * (end - v) - 4).toFixed(0)}" height="18.5" rx="4"/>` : '') + `<rect class="r" x="${(L + w * end + 2).toFixed(0)}" y="${y}" width="${(w * (1 - end) - 2).toFixed(0)}" height="20" rx="4"/>`; }).join(''));
+};
+---
+<p class="keys"><span><i class="wr"></i>computing</span><span><i class="id"></i>waiting</span><span><i class="rd"></i>sharing</span></p>
+<Fragment set:html={both(draw)} />

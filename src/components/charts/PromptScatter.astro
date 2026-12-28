@@ -1,0 +1,15 @@
+---
+import d from '@data/post-server.json';
+import { both, gridLines, n1, svg } from '@/lib/chart';
+const steps = d.batch.reduce((a, b) => a + b.steps, 0), usual = d.batch.reduce((a, b) => a + b.ms * b.steps, 0) / steps;
+const draw = (wide: boolean) => {
+  const [W, H] = wide ? [760, 340] : [350, 320], L = 46, B = 44, X = (k: number) => L + k / 7500 * (W - L - 10), Y = (v: number) => H - B - v / 160 * (H - B - 26);
+  const at = wide ? [0, 1500, 3000, 4500, 6000, 7500] : [0, 2500, 5000, 7500];
+  return svg(wide, W, H, 'Every prompt in the run. The step takes longer as the prompt gets longer, from about 8 milliseconds to about 100.',
+    gridLines([0, 40, 80, 120, 160], Y, L, W) + `<g class="dots">${d.reads.map(([k, v]) => `<circle cx="${n1(X(k))}" cy="${n1(Y(v))}" r="2.6"/>`).join('')}</g>`
+    + `<path class="ref" d="M${L} ${n1(Y(usual))}H${W}"/><text x="${W}" y="${n1(Y(usual) - 7)}" text-anchor="end" class="q">a normal step: ${usual.toFixed(1)} ms</text>`
+    + at.map((k) => `<text x="${n1(X(k))}" y="${H - 24}" text-anchor="${k === 7500 ? 'end' : 'middle'}">${k.toLocaleString('en-US')}</text>`).join('')
+    + `<text x="${L}" y="12">Length of the step, in milliseconds</text><text x="${W}" y="${H - 4}" text-anchor="end">Length of the prompt, in tokens</text>`);
+};
+---
+<Fragment set:html={both(draw)} />

@@ -1,0 +1,44 @@
+---
+/** Each dot is one search in one second, at the setting on the slider. Data: data/search.json */
+import { settings } from '@/lib/search';
+const now = settings[1];
+---
+<section class="run speed" aria-label="Search speed at four settings" data-settings={JSON.stringify(settings)}>
+  <div><canvas aria-hidden="true"></canvas><p class="note">Each dot is one search. They fill in over one real second, at the average speed I measured.</p></div>
+  <dl class="stat" aria-live="polite"><div><dt>searches in one second</dt><dd data-q>{Math.round(now.qps)}</dd></div><div><dt>is enough time for 95% of searches</dt><dd data-ms>{now.ms}</dd></div><div><dt>of known right answers make the top 1,000</dt><dd data-f>{now.found}</dd></div></dl>
+  <div class="pick"><label for="stop">Passages kept on the shortlist</label><input id="stop" type="range" min="0" max="3" step="1" value="1" /><div class="ticks" aria-hidden="true">{settings.map((s) => <span>{s.name}</span>)}</div></div>
+</section>
+<script>
+  // @ts-nocheck
+  const S = JSON.parse(document.querySelector('.speed').dataset.settings), root = document.documentElement, $ = s => document.querySelector(s), cv = $('canvas'), cx = cv.getContext('2d'), pick = $('#stop');
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let raf = 0, shown = 0;
+  // 864 places, enough for the fastest setting's 863 searches in a second.
+  function draw(n) {
+    shown = n;
+    const w = cv.clientWidth, cols = w < 420 ? 36 : 48, rows = 864 / cols, c = w / cols, d = devicePixelRatio || 1;
+    if (!w) return;
+    if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(rows * c * d); }
+    const st = getComputedStyle(root), on = st.getPropertyValue('--mid'), off = st.getPropertyValue('--edge');
+    cx.setTransform(d, 0, 0, d, 0, 0); cx.clearRect(0, 0, w, rows * c);
+    for (let i = 0; i < 864; i++) {
+      const lit = i < n; cx.fillStyle = lit ? on : off; cx.globalAlpha = lit ? 1 : .3;
+      cx.beginPath(); cx.arc((i % cols + .5) * c, (Math.floor(i / cols) + .5) * c, c * (lit ? .36 : .14), 0, 7); cx.fill();
+    }
+    cx.globalAlpha = 1;
+  }
+  function run(still) {
+    const s = S[pick.value], total = Math.round(s.qps);
+    $('[data-q]').textContent = total; $('[data-ms]').textContent = s.ms; $('[data-f]').textContent = s.found;
+    pick.setAttribute('aria-valuetext', s.name);
+    document.querySelectorAll('.ticks span').forEach((t, i) => t.classList.toggle('on', i == pick.value));
+    cancelAnimationFrame(raf);
+    if (calm || still === true) return draw(total);
+    const t0 = performance.now();
+    (function step(now) { const t = Math.min(1, Math.max(0, now - t0) / 1000); draw(t < 1 ? Math.floor(s.qps * t) : total); if (t < 1) raf = requestAnimationFrame(step); })(t0);
+  }
+  pick.oninput = run; run(true);   // drawn still at first, and played when it comes into view
+  new ResizeObserver(() => draw(shown)).observe(cv);
+  new MutationObserver(() => draw(shown)).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); run(); } }, { threshold: .6 }).observe(cv);
+</script>

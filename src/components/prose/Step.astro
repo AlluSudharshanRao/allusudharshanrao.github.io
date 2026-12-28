@@ -1,0 +1,5 @@
+---
+/** `out` marks a step that someone else built. */
+const { title, out } = Astro.props;
+---
+<li class:list={{ out }}><h3>{title}</h3><p><slot /></p></li>

@@ -1,0 +1,50 @@
+{
+ "speed": [
+  {
+   "id": "hnsw-ef1024",
+   "qps": 863.1,
+   "p95_ms": 6.4,
+   "recall": 0.951,
+   "mrr": 0.311
+  },
+  {
+   "id": "hnsw-ef2048",
+   "qps": 415.2,
+   "p95_ms": 12.6,
+   "recall": 0.96025,
+   "mrr": 0.314
+  },
+  {
+   "id": "hnsw-ef4096",
+   "qps": 177.2,
+   "p95_ms": 27.2,
+   "recall": 0.9625,
+   "mrr": 0.315
+  },
+  {
+   "id": "exact",
+   "qps": 4.2,
+   "p95_ms": 548.0,
+   "recall": 0.9685,
+   "mrr": 0.318
+  }
+ ],
+ "mrr": {
+  "BM25": 0.184,
+  "Starting model, before training": 0.201,
+  "Trained retriever (dense-negatives)": 0.3197,
+  "Trained retriever + reranker, depth 20": 0.3844,
+  "Trained retriever + reranker, depth 50": 0.397,
+  "Trained retriever + reranker, depth 100": 0.4009,
+  "E5-small-v2, trained by its authors": 0.3517,
+  "none (starting model)": 0.1901,
+  "random-negatives": 0.2581,
+  "bm25-negatives": 0.1978,
+  "filtered-negatives": 0.2863,
+  "dense-negatives": 0.2912
+ },
+ "example": {
+  "query": "which waves causes the most damage during an earthquake",
+  "quote": "surface waves near the epicentre of the earthquake are responsible for the most damage"
+ }
+}

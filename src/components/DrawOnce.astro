@@ -1,0 +1,16 @@
+---
+/** Line drawings in cards draw themselves once when they come into view, and again when you point at the card. Without JavaScript they are simply there. */
+---
+<script>
+  const cards = [...document.querySelectorAll<HTMLElement>('.card')].filter((c) => c.querySelector('svg, .track'));
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.remove('wait'); io.unobserve(e.target); } }), { threshold: .45 });
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  cards.forEach((card) => {
+    card.classList.add('wait'); io.observe(card);
+    let last = 0;
+    card.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse' || calm.matches || card.classList.contains('wait') || e.timeStamp - last < 2500) return;
+      last = e.timeStamp; card.classList.add('wait'); void card.offsetWidth; card.classList.remove('wait');
+    });
+  });
+</script>

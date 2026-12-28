@@ -1,0 +1,1529 @@
+{
+ "jobdx": {
+  "label": "JobDx architecture, from a failed job to a fix that a person approves",
+  "parts": [
+   [
+    "src",
+    "A job fails",
+    "Slurm, Kubernetes, Alertmanager",
+    "Slurm, Kubernetes or a Prometheus alert reports the failed job. You can also send one by hand."
+   ],
+   [
+    "api",
+    "API and web page",
+    "FastAPI",
+    "Checks the report, ignores duplicates, and shows people what the agents found. If too much work is waiting, it says so and refuses more."
+   ],
+   [
+    "queue",
+    "Queue",
+    "Redis Streams",
+    "Holds each incident until a worker is free. If a worker dies, another one picks the incident up after 60 seconds and continues from the last saved step."
+   ],
+   [
+    "db",
+    "Database",
+    "Postgres, pgvector",
+    "Keeps every incident, every piece of evidence and every step, so you can check later how an answer came about. The runbooks are here too."
+   ],
+   [
+    "sup",
+    "Supervisor",
+    "plans the questions",
+    "Reads the incident and decides what each specialist should find out."
+   ],
+   [
+    "spec",
+    "Four specialists",
+    "logs, metrics, settings, runbooks",
+    "They work at the same time, each with its own small set of tools. They point at evidence by its label, and my code copies the actual line."
+   ],
+   [
+    "dia",
+    "Diagnosis",
+    "cause and evidence",
+    "Puts the findings together into one cause, with the evidence for it. “Unknown” is allowed."
+   ],
+   [
+    "ver",
+    "Verifier",
+    "tries to prove it wrong",
+    "Reads the cited evidence again. If it isn’t convinced, it sends the specialists back, at most twice. After that, or if the cause is unknown, the case goes to a person."
+   ],
+   [
+    "fix",
+    "Suggested fix",
+    "one of four actions",
+    "Picks from a fixed list of four actions, and only for the job that failed."
+   ],
+   [
+    "ok",
+    "A person decides",
+    "approve, edit or reject",
+    "Nothing happens until someone approves it on the web page."
+   ],
+   [
+    "exe",
+    "Executor",
+    "separate, runs it once",
+    "The only part that’s allowed to act, and it checks the approval in the database first. So far it only records the action. It hasn’t changed a real cluster yet."
+   ],
+   [
+    "mcp",
+    "Tool servers",
+    "8 MCP servers, read-only",
+    "One server each for logs, Prometheus, GPU health, Slurm, Kubernetes, git, software versions and runbooks. None of them can change anything."
+   ],
+   [
+    "llm",
+    "Model server",
+    "vLLM on one GPU",
+    "Runs an open model for all the agents. Every call goes through one gateway, which counts tokens, cost and energy."
+   ]
+  ],
+  "wide": {
+   "deep": 1,
+   "shift": 1,
+   "at": {
+    "src": [
+     0,
+     0
+    ],
+    "api": [
+     1,
+     0
+    ],
+    "queue": [
+     2,
+     0
+    ],
+    "db": [
+     3,
+     0
+    ],
+    "sup": [
+     0,
+     1.25
+    ],
+    "spec": [
+     1,
+     1.25
+    ],
+    "dia": [
+     2,
+     1.25
+    ],
+    "ver": [
+     3,
+     1.25
+    ],
+    "fix": [
+     4,
+     1.25
+    ],
+    "llm": [
+     0,
+     2.5
+    ],
+    "mcp": [
+     1,
+     2.5
+    ],
+    "exe": [
+     3,
+     2.5
+    ],
+    "ok": [
+     4,
+     2.5
+    ]
+   },
+   "groups": [
+    [
+     "Worker: the steps are fixed in code, the agents only fill them in",
+     0,
+     1.25,
+     4,
+     1.25
+    ]
+   ],
+   "edges": [
+    [
+     "src",
+     "r",
+     "api",
+     "l"
+    ],
+    [
+     "api",
+     "r",
+     "queue",
+     "l"
+    ],
+    [
+     "queue",
+     "b",
+     "sup",
+     "t",
+     {
+      "m": 0.28
+     }
+    ],
+    [
+     "@Worker: the steps are fixed in code, the agents only fill them in",
+     "t",
+     "db",
+     "b",
+     {
+      "k": "side"
+     }
+    ],
+    [
+     "sup",
+     "r",
+     "spec",
+     "l"
+    ],
+    [
+     "spec",
+     "r",
+     "dia",
+     "l"
+    ],
+    [
+     "dia",
+     "r",
+     "ver",
+     "l"
+    ],
+    [
+     "ver",
+     "r",
+     "fix",
+     "l"
+    ],
+    [
+     "ver",
+     "b",
+     "spec",
+     "b",
+     {
+      "k": "side",
+      "drop": 14,
+      "b": 50,
+      "t": "not convinced: look again, twice at most",
+      "ty": 17
+     }
+    ],
+    [
+     "spec",
+     "b",
+     "mcp",
+     "t",
+     {
+      "k": "side"
+     }
+    ],
+    [
+     "sup",
+     "b",
+     "llm",
+     "t",
+     {
+      "k": "side"
+     }
+    ],
+    [
+     "fix",
+     "b",
+     "ok",
+     "t"
+    ],
+    [
+     "ok",
+     "l",
+     "exe",
+     "r"
+    ]
+   ]
+  },
+  "tall": {
+   "shift": 1,
+   "at": {
+    "src": [
+     0,
+     0
+    ],
+    "api": [
+     1,
+     0
+    ],
+    "queue": [
+     0,
+     1
+    ],
+    "db": [
+     1,
+     1
+    ],
+    "sup": [
+     0,
+     2.25
+    ],
+    "spec": [
+     1,
+     2.25
+    ],
+    "ver": [
+     0,
+     3.25
+    ],
+    "dia": [
+     1,
+     3.25
+    ],
+    "fix": [
+     0,
+     4.25
+    ],
+    "ok": [
+     0,
+     5.4
+    ],
+    "exe": [
+     1,
+     5.4
+    ],
+    "mcp": [
+     0,
+     6.65
+    ],
+    "llm": [
+     1,
+     6.65
+    ]
+   },
+   "groups": [
+    [
+     "Worker: steps fixed in code",
+     0,
+     2.25,
+     1,
+     4.25
+    ],
+    [
+     "Used by the agents",
+     0,
+     6.65,
+     1,
+     6.65
+    ]
+   ],
+   "edges": [
+    [
+     "src",
+     "r",
+     "api",
+     "l"
+    ],
+    [
+     "api",
+     "b",
+     "queue",
+     "t",
+     {
+      "a": -30
+     }
+    ],
+    [
+     "api",
+     "b",
+     "db",
+     "t",
+     {
+      "k": "side",
+      "a": 30,
+      "b": 30
+     }
+    ],
+    [
+     "queue",
+     "b",
+     "sup",
+     "t"
+    ],
+    [
+     "sup",
+     "r",
+     "spec",
+     "l"
+    ],
+    [
+     "spec",
+     "b",
+     "dia",
+     "t",
+     {
+      "a": 30,
+      "b": 30
+     }
+    ],
+    [
+     "dia",
+     "l",
+     "ver",
+     "r"
+    ],
+    [
+     "ver",
+     "t",
+     "spec",
+     "b",
+     {
+      "k": "side",
+      "b": -35
+     }
+    ],
+    [
+     "ver",
+     "b",
+     "fix",
+     "t"
+    ],
+    [
+     "fix",
+     "b",
+     "ok",
+     "t"
+    ],
+    [
+     "ok",
+     "r",
+     "exe",
+     "l"
+    ]
+   ]
+  }
+ },
+ "search": {
+  "label": "Passage search: how the model was trained and how the index was built and tested",
+  "parts": [
+   [
+    "q",
+    "Training questions",
+    "50,000 from MS MARCO",
+    "Real search questions, each with a passage that people marked as the right answer."
+   ],
+   [
+    "neg",
+    "Wrong answers",
+    "random, keyword, look-alikes",
+    "To learn, the model also needs passages that look right but aren’t. I tried random ones, ones from keyword search, and ones the model itself ranked too high."
+   ],
+   [
+    "fil",
+    "Filter",
+    "used for two of the four",
+    "Some “wrong” answers are really right, just never marked. For two of the four versions, a published reranker removed those before training."
+   ],
+   [
+    "fit",
+    "Train four versions",
+    "e5-small, PyTorch",
+    "All four start from the same small model. Only the wrong answers they learn from are different."
+   ],
+   [
+    "all",
+    "Search everything",
+    "8.8 million passages",
+    "Each version searches the whole collection exactly, so index mistakes can’t affect the comparison."
+   ],
+   [
+    "pick",
+    "Pick one",
+    "on 2,000 other questions",
+    "I chose the best version on questions it never trained on, and fixed that choice before the final test."
+   ],
+   [
+    "re",
+    "Reranker",
+    "published, unchanged",
+    "Reads the top 20, 50 or 100 passages again next to the question, and re-sorts them."
+   ],
+   [
+    "test",
+    "Final test",
+    "6,980 questions, once",
+    "I only opened these answers at the very end, so they couldn’t shape any choice."
+   ],
+   [
+    "p",
+    "All passages",
+    "8.8 million",
+    "The MS MARCO passage collection."
+   ],
+   [
+    "enc",
+    "Published model",
+    "e5-small-v2, on a GPU",
+    "Turns each passage into 384 numbers that stand for its meaning. The result is saved in 89 checked pieces. This isn’t the model I trained."
+   ],
+   [
+    "flat",
+    "Exact index",
+    "FAISS, checks everything",
+    "Compares the question with every passage. It’s slow, but never misses, so it’s what I measure the fast one against."
+   ],
+   [
+    "hnsw",
+    "Tuned index",
+    "FAISS HNSW",
+    "Follows links between similar passages instead of checking them all. This is the one behind the 12.6 ms."
+   ],
+   [
+    "bench",
+    "Speed test",
+    "same CPU, same questions",
+    "Runs both indexes on the same machine with the same settings, four times over."
+   ],
+   [
+    "svc",
+    "Search service",
+    "not built yet",
+    "The next step: my trained model, a fast index made for it, and the reranker, answering live questions together.",
+    "soon"
+   ]
+  ],
+  "wide": {
+   "at": {
+    "q": [
+     0,
+     0
+    ],
+    "neg": [
+     1,
+     0
+    ],
+    "fil": [
+     2,
+     0
+    ],
+    "fit": [
+     3,
+     0
+    ],
+    "all": [
+     4,
+     0
+    ],
+    "pick": [
+     4,
+     1
+    ],
+    "re": [
+     3,
+     1
+    ],
+    "test": [
+     2,
+     1
+    ],
+    "p": [
+     0,
+     2.3
+    ],
+    "enc": [
+     1,
+     2.3
+    ],
+    "flat": [
+     2,
+     2.3
+    ],
+    "bench": [
+     3,
+     2.3
+    ],
+    "hnsw": [
+     2,
+     3.3
+    ],
+    "svc": [
+     4,
+     3.3
+    ]
+   },
+   "groups": [
+    [
+     "Better answers: training the model",
+     0,
+     0,
+     4,
+     1
+    ],
+    [
+     "Faster answers: building the index",
+     0,
+     2.3,
+     3,
+     3.3
+    ]
+   ],
+   "edges": [
+    [
+     "q",
+     "r",
+     "neg",
+     "l"
+    ],
+    [
+     "neg",
+     "r",
+     "fil",
+     "l"
+    ],
+    [
+     "fil",
+     "r",
+     "fit",
+     "l"
+    ],
+    [
+     "fit",
+     "r",
+     "all",
+     "l"
+    ],
+    [
+     "all",
+     "b",
+     "pick",
+     "t"
+    ],
+    [
+     "pick",
+     "l",
+     "re",
+     "r"
+    ],
+    [
+     "re",
+     "l",
+     "test",
+     "r"
+    ],
+    [
+     "p",
+     "r",
+     "enc",
+     "l"
+    ],
+    [
+     "enc",
+     "r",
+     "flat",
+     "l"
+    ],
+    [
+     "enc",
+     "b",
+     "hnsw",
+     "l"
+    ],
+    [
+     "flat",
+     "r",
+     "bench",
+     "l"
+    ],
+    [
+     "hnsw",
+     "r",
+     "bench",
+     "b"
+    ],
+    [
+     "hnsw",
+     "r",
+     "svc",
+     "l",
+     {
+      "k": "soon",
+      "a": 22,
+      "b": 22
+     }
+    ],
+    [
+     "@Better answers: training the model",
+     "b",
+     "svc",
+     "t",
+     {
+      "k": "soon"
+     }
+    ]
+   ]
+  },
+  "tall": {
+   "at": {
+    "q": [
+     0,
+     0
+    ],
+    "neg": [
+     1,
+     0
+    ],
+    "fil": [
+     1,
+     1
+    ],
+    "fit": [
+     0,
+     1
+    ],
+    "all": [
+     0,
+     2
+    ],
+    "pick": [
+     1,
+     2
+    ],
+    "re": [
+     1,
+     3
+    ],
+    "test": [
+     0,
+     3
+    ],
+    "p": [
+     0,
+     4.35
+    ],
+    "enc": [
+     1,
+     4.35
+    ],
+    "flat": [
+     0,
+     5.35
+    ],
+    "hnsw": [
+     1,
+     5.35
+    ],
+    "bench": [
+     0,
+     6.35
+    ],
+    "svc": [
+     1,
+     6.35
+    ]
+   },
+   "groups": [
+    [
+     "Better answers: training the model",
+     0,
+     0,
+     1,
+     3
+    ],
+    [
+     "Faster answers: building the index",
+     0,
+     4.35,
+     1,
+     6.35
+    ]
+   ],
+   "edges": [
+    [
+     "q",
+     "r",
+     "neg",
+     "l"
+    ],
+    [
+     "neg",
+     "b",
+     "fil",
+     "t"
+    ],
+    [
+     "fil",
+     "l",
+     "fit",
+     "r"
+    ],
+    [
+     "fit",
+     "b",
+     "all",
+     "t"
+    ],
+    [
+     "all",
+     "r",
+     "pick",
+     "l"
+    ],
+    [
+     "pick",
+     "b",
+     "re",
+     "t"
+    ],
+    [
+     "re",
+     "l",
+     "test",
+     "r"
+    ],
+    [
+     "p",
+     "r",
+     "enc",
+     "l"
+    ],
+    [
+     "enc",
+     "b",
+     "hnsw",
+     "t",
+     {
+      "a": 30,
+      "b": 30
+     }
+    ],
+    [
+     "enc",
+     "b",
+     "flat",
+     "t",
+     {
+      "a": -30
+     }
+    ],
+    [
+     "flat",
+     "b",
+     "bench",
+     "t"
+    ],
+    [
+     "hnsw",
+     "b",
+     "bench",
+     "t",
+     {
+      "a": -30,
+      "b": 40
+     }
+    ],
+    [
+     "hnsw",
+     "b",
+     "svc",
+     "t",
+     {
+      "k": "soon",
+      "a": 30,
+      "b": 30
+     }
+    ]
+   ]
+  }
+ },
+ "multitone": {
+  "label": "Multi-Tone architecture: suggestions in Zulip, and the loop that trains and releases new models",
+  "parts": [
+   [
+    "zulip",
+    "Button in Zulip",
+    "asks for suggestions",
+    "A change to Zulip’s own code. It sends your draft off, shows three versions, and reports which one you picked.",
+    "mine"
+   ],
+   [
+    "bridge",
+    "Bridge",
+    "FastAPI, 2+ copies",
+    "Sits between Zulip and the models. It checks who’s asking, limits how often they can ask, and saves the feedback."
+   ],
+   [
+    "gen",
+    "Writer",
+    "Flan-T5",
+    "Writes the formal, friendly and neutral versions."
+   ],
+   [
+    "cls",
+    "Tone model",
+    "a text classifier",
+    "Works out the tone of the original message while the writer is busy. This is the part that grew from one copy to four."
+   ],
+   [
+    "store",
+    "Storage",
+    "MinIO",
+    "Keeps the training data and the feedback. For drift checks it saves only things like length and politeness, not the message.",
+    "mine"
+   ],
+   [
+    "night",
+    "Nightly check",
+    "Kubernetes, 2 am",
+    "Looks at new feedback, approval and drift. If there’s a reason to train again, it leaves a note in storage."
+   ],
+   [
+    "train",
+    "Training jobs",
+    "on Kubernetes",
+    "GitHub Actions finds the note an hour later, rebuilds the training data and trains both models. This has only worked once, when I started it by hand."
+   ],
+   [
+    "reg",
+    "Model registry",
+    "MLflow",
+    "Stores every model version. A label says which one is the canary and which one is in production.",
+    "mine"
+   ],
+   [
+    "can",
+    "Canary copy",
+    "tested before release",
+    "Loads the new model first. If it answers a test message and its scores are high enough, the production label moves and production restarts with it.",
+    "mine"
+   ],
+   [
+    "tf",
+    "Terraform, Ansible",
+    "set up the machines",
+    "Create two machines on Chameleon, a research cloud, and install Kubernetes (k3s) and everything above on them.",
+    "mine"
+   ],
+   [
+    "gha",
+    "GitHub Actions",
+    "build, release, roll back",
+    "Builds the images and runs the retraining, the canary and the release. It can also go back to the last good model.",
+    "mine"
+   ],
+   [
+    "mon",
+    "Monitoring",
+    "Prometheus, Grafana",
+    "Dashboards and email alerts for speed, errors and data quality.",
+    "mine"
+   ]
+  ],
+  "wide": {
+   "at": {
+    "zulip": [
+     0,
+     0
+    ],
+    "bridge": [
+     1,
+     0
+    ],
+    "gen": [
+     2,
+     0
+    ],
+    "cls": [
+     3,
+     0
+    ],
+    "can": [
+     4,
+     0
+    ],
+    "store": [
+     1,
+     1.15
+    ],
+    "night": [
+     2,
+     1.15
+    ],
+    "train": [
+     3,
+     1.15
+    ],
+    "reg": [
+     4,
+     1.15
+    ],
+    "tf": [
+     0.5,
+     2.45
+    ],
+    "gha": [
+     2,
+     2.45
+    ],
+    "mon": [
+     3.5,
+     2.45
+    ]
+   },
+   "groups": [
+    [
+     "Production",
+     2,
+     0,
+     3,
+     0
+    ],
+    [
+     "What it all runs on",
+     0,
+     2.45,
+     4,
+     2.45
+    ]
+   ],
+   "edges": [
+    [
+     "zulip",
+     "r",
+     "bridge",
+     "l"
+    ],
+    [
+     "bridge",
+     "r",
+     "gen",
+     "l"
+    ],
+    [
+     "gen",
+     "r",
+     "cls",
+     "l"
+    ],
+    [
+     "bridge",
+     "b",
+     "store",
+     "t"
+    ],
+    [
+     "store",
+     "r",
+     "night",
+     "l"
+    ],
+    [
+     "night",
+     "r",
+     "train",
+     "l"
+    ],
+    [
+     "train",
+     "r",
+     "reg",
+     "l"
+    ],
+    [
+     "reg",
+     "t",
+     "can",
+     "b"
+    ],
+    [
+     "can",
+     "l",
+     "@Production",
+     "r"
+    ]
+   ]
+  },
+  "tall": {
+   "at": {
+    "zulip": [
+     0,
+     0
+    ],
+    "bridge": [
+     1,
+     0
+    ],
+    "gen": [
+     0,
+     1.2
+    ],
+    "cls": [
+     0,
+     2.2
+    ],
+    "store": [
+     1,
+     1.2
+    ],
+    "night": [
+     1,
+     2.2
+    ],
+    "train": [
+     1,
+     3.35
+    ],
+    "can": [
+     0,
+     3.35
+    ],
+    "reg": [
+     1,
+     4.35
+    ],
+    "tf": [
+     0,
+     5.65
+    ],
+    "gha": [
+     1,
+     5.65
+    ],
+    "mon": [
+     0,
+     6.65
+    ]
+   },
+   "groups": [
+    [
+     "Production",
+     0,
+     1.2,
+     0,
+     2.2
+    ],
+    [
+     "What it all runs on",
+     0,
+     5.65,
+     1,
+     6.65
+    ]
+   ],
+   "edges": [
+    [
+     "zulip",
+     "r",
+     "bridge",
+     "l"
+    ],
+    [
+     "bridge",
+     "b",
+     "gen",
+     "t",
+     {
+      "a": -30,
+      "m": 0.3,
+      "b": 30
+     }
+    ],
+    [
+     "bridge",
+     "b",
+     "store",
+     "t",
+     {
+      "a": 30,
+      "b": 30
+     }
+    ],
+    [
+     "gen",
+     "b",
+     "cls",
+     "t"
+    ],
+    [
+     "store",
+     "b",
+     "night",
+     "t",
+     {
+      "a": 30,
+      "b": 30
+     }
+    ],
+    [
+     "night",
+     "b",
+     "train",
+     "t",
+     {
+      "a": 30,
+      "b": 30
+     }
+    ],
+    [
+     "train",
+     "b",
+     "reg",
+     "t",
+     {
+      "a": 30,
+      "b": 30
+     }
+    ],
+    [
+     "reg",
+     "l",
+     "can",
+     "b"
+    ],
+    [
+     "can",
+     "t",
+     "@Production",
+     "b"
+    ]
+   ]
+  }
+ },
+ "simulator": {
+  "label": "GPU power simulator: from request traffic to a predicted power trace, then the check against a real GPU",
+  "parts": [
+   [
+    "traf",
+    "The traffic",
+    "when, and how long",
+    "When each request arrives, and how long its question and answer are."
+   ],
+   [
+    "sch",
+    "Scheduler",
+    "copies vLLM",
+    "Copies how vLLM, the server software, decides which requests run together in each step."
+   ],
+   [
+    "work",
+    "The GPU’s work",
+    "every operation",
+    "Lists what each step asks the GPU to do: matrix multiplications, attention, picking the next word."
+   ],
+   [
+    "cost",
+    "Time and energy",
+    "physical rules",
+    "Works out how long each operation takes and how much energy it uses, from a small set of physical rules. It slows down when the GPU reaches its power limit. When one step ends, the scheduler starts the next."
+   ],
+   [
+    "met",
+    "The power meter",
+    "copies the GPU’s sensor",
+    "Adds up energy every millisecond, then averages it the way the GPU’s own sensor does. That makes it comparable with a real reading."
+   ],
+   [
+    "vllm",
+    "Server settings",
+    "vLLM limits, memory",
+    "How many requests vLLM may run at once and how much memory it has for them."
+   ],
+   [
+    "cfg",
+    "Model settings",
+    "public config.json",
+    "The file published with every open model. It’s all the simulator needs to know about a new one."
+   ],
+   [
+    "gpu",
+    "GPU description",
+    "measured once per type",
+    "One file per type of GPU, from 35 to 50 minutes of small measurements on each card I sampled. No language model is loaded."
+   ],
+   [
+    "out",
+    "Predicted power",
+    "saved before the test",
+    "Watts over time. I save it with a fingerprint before I look at any measurement."
+   ],
+   [
+    "real",
+    "A real GPU",
+    "same traffic, vLLM",
+    "Runs the same model with the same requests while I record its energy counter."
+   ],
+   [
+    "cmp",
+    "Compare",
+    "four checks",
+    "Total energy, energy above idle, the shape of the curve, and step time. These are the results in the grid above."
+   ]
+  ],
+  "wide": {
+   "deep": 1,
+   "shift": 1,
+   "at": {
+    "vllm": [
+     1,
+     0
+    ],
+    "cfg": [
+     2,
+     0
+    ],
+    "gpu": [
+     3,
+     0
+    ],
+    "traf": [
+     0,
+     1.25
+    ],
+    "sch": [
+     1,
+     1.25
+    ],
+    "work": [
+     2,
+     1.25
+    ],
+    "cost": [
+     3,
+     1.25
+    ],
+    "met": [
+     4,
+     1.25
+    ],
+    "real": [
+     2,
+     2.5
+    ],
+    "cmp": [
+     3,
+     2.5
+    ],
+    "out": [
+     4,
+     2.5
+    ]
+   },
+   "groups": [
+    [
+     "Simulator, on one CPU core",
+     1,
+     1.25,
+     4,
+     1.25
+    ]
+   ],
+   "edges": [
+    [
+     "vllm",
+     "b",
+     "sch",
+     "t"
+    ],
+    [
+     "cfg",
+     "b",
+     "work",
+     "t"
+    ],
+    [
+     "gpu",
+     "b",
+     "cost",
+     "t"
+    ],
+    [
+     "gpu",
+     "r",
+     "met",
+     "t"
+    ],
+    [
+     "traf",
+     "r",
+     "sch",
+     "l"
+    ],
+    [
+     "sch",
+     "r",
+     "work",
+     "l"
+    ],
+    [
+     "work",
+     "r",
+     "cost",
+     "l"
+    ],
+    [
+     "cost",
+     "r",
+     "met",
+     "l"
+    ],
+    [
+     "cost",
+     "b",
+     "sch",
+     "b",
+     {
+      "k": "side",
+      "drop": 14,
+      "t": "the next step starts when this one ends",
+      "ty": 17
+     }
+    ],
+    [
+     "met",
+     "b",
+     "out",
+     "t"
+    ],
+    [
+     "out",
+     "l",
+     "cmp",
+     "r"
+    ],
+    [
+     "real",
+     "r",
+     "cmp",
+     "l"
+    ]
+   ]
+  },
+  "tall": {
+   "shift": 1,
+   "at": {
+    "traf": [
+     0,
+     0
+    ],
+    "sch": [
+     0,
+     1.25
+    ],
+    "work": [
+     0,
+     2.25
+    ],
+    "cost": [
+     0,
+     3.25
+    ],
+    "met": [
+     0,
+     4.25
+    ],
+    "out": [
+     0,
+     5.4
+    ],
+    "cmp": [
+     0,
+     6.4
+    ],
+    "vllm": [
+     1,
+     1.25
+    ],
+    "cfg": [
+     1,
+     2.25
+    ],
+    "gpu": [
+     1,
+     3.25
+    ],
+    "real": [
+     1,
+     6.4
+    ]
+   },
+   "groups": [
+    [
+     "Simulator",
+     0,
+     1.25,
+     0,
+     4.25
+    ]
+   ],
+   "edges": [
+    [
+     "traf",
+     "b",
+     "sch",
+     "t"
+    ],
+    [
+     "sch",
+     "b",
+     "work",
+     "t"
+    ],
+    [
+     "work",
+     "b",
+     "cost",
+     "t"
+    ],
+    [
+     "cost",
+     "b",
+     "met",
+     "t"
+    ],
+    [
+     "vllm",
+     "l",
+     "sch",
+     "r"
+    ],
+    [
+     "cfg",
+     "l",
+     "work",
+     "r"
+    ],
+    [
+     "gpu",
+     "l",
+     "cost",
+     "r"
+    ],
+    [
+     "gpu",
+     "b",
+     "met",
+     "r"
+    ],
+    [
+     "met",
+     "b",
+     "out",
+     "t"
+    ],
+    [
+     "out",
+     "b",
+     "cmp",
+     "t"
+    ],
+    [
+     "real",
+     "l",
+     "cmp",
+     "r"
+    ]
+   ]
+  }
+ }
+}

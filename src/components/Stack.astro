@@ -1,0 +1,23 @@
+---
+// The layers I work on, agents on top and the GPU at the bottom. The pictures are made in art/.
+const layers = [
+  { name: 'Agents', what: 'JobDx', href: '/work/jobdx/', img: 'agents' },
+  { name: 'Platform', what: 'Multi-Tone', href: '/work/multi-tone/', img: 'platform' },
+  { name: 'Search', what: '8.8 million passages', href: '/work/passage-search/', img: 'search' },
+  { name: 'LLM serving', what: 'GPU power simulator', href: '/work/gpu-power-simulator/', img: 'llm-serving' },
+  { name: 'GPU', what: 'Six types measured', href: '/writing/reading-gpu-power-in-time-and-frequency/', img: 'gpu' },
+];
+const widths = [400, 520, 800, 1040, 1280];
+---
+<div class="stack">
+  <div class="plates" aria-hidden="true">
+    {/* The lowest plate comes first, so each one covers the back of the plate below it. */}
+    {layers.map((l, i) => ({ ...l, i })).reverse().map(({ img, i }) => (
+      <img class={`p${i}`} style={`--i:${i}`} src={`/stack/${img}-800.webp`} srcset={widths.map((w) => `/stack/${img}-${w}.webp ${w}w`).join(', ')}
+        sizes="(max-width: 52rem) max(8rem, 57vh - 11rem), min(57vh - 5rem, 30.9rem, 27.6vw)" width="1280" height="640" alt="" />
+    ))}
+  </div>
+  <ol>
+    {layers.map(({ name, what, href }, i) => <li style={`--i:${i}`}><a class={`p${i}`} href={href}><b>{name}</b> <small>{what}</small></a></li>)}
+  </ol>
+</div>

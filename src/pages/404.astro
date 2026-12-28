@@ -1,0 +1,9 @@
+---
+import Page from '@/layouts/Page.astro';
+import End from '@/components/End.astro';
+---
+<Page title="Page not found" description="This page doesn’t exist.">
+<h1>There’s nothing at this address.</h1>
+<p>The page may have moved when I rebuilt the site.</p>
+<End title="Try one of these." main={['See my work', '/work/']} other={['Home', '/']} />
+</Page>

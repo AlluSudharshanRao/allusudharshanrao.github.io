@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '@/layouts/Page.astro';
+import CountUp from '@/components/CountUp.astro';
+import Drawing from '@/components/Drawing.astro';
+import DrawOnce from '@/components/DrawOnce.astro';
+import End from '@/components/End.astro';
+import Intro from '@/components/Intro.astro';
+import SearchRace from '@/components/SearchRace.astro';
+import { site } from '@/lib/site';
+// The page's own styles come last, so they win over the shared ones.
+import '@/styles/work.css';
+const projects = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+---
+<Page title={`Work by ${site.name}`} description="Four projects: a simulator for GPU power, agents that diagnose failed GPU jobs, search over 8.8 million passages, and a platform for releasing models." image="work">
+<Intro plate="racks"><h1>Four projects, each a different layer of an ML system.</h1></Intro>
+<ol class="cards work">
+  {projects.map(({ id, data: p }) => <li id={id} class="card">
+    <div><h2>{p.name}</h2><p class="sub">{p.sub}</p><p class="say">{p.say}</p>
+      <p class="res"><strong data-count>{p.big}</strong>{p.vs && <> <span>{p.vs}</span></>}</p><p class="what">{p.what}</p></div>
+    <figure>{p.drawing === 'search' ? <SearchRace /> : <Drawing name={`work-${p.drawing}`} />}
+      <figcaption>{p.drawing === 'simulator' && <><span class="k"></span>Measured <span class="k p"></span>Predicted. </>}{p.caption}</figcaption></figure>
+    <p class="more"><a class="open hit" href={`/work/${id}/`} aria-label={`Read how it works: ${p.name}`}>Read how it works</a>{p.code ? <a href={p.code} aria-label={`Code on GitHub: ${p.name}`}>Code on GitHub</a> : <span>Code is private</span>}</p>
+  </li>)}
+</ol>
+<End title="Want to talk about any of these?" main={['Email me', `mailto:${site.email}`]} other={['Resume', site.resume]} />
+<DrawOnce /><CountUp />
+</Page>

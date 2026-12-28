@@ -1,0 +1,48 @@
+---
+/** The quick menu: Ctrl K or Cmd K. */
+import { getCollection } from 'astro:content';
+import { nav, site } from '@/lib/site';
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const posts = (await getCollection('writing')).sort((a, b) => a.data.order - b.data.order);
+const items = [
+  ...nav.map((n) => [n.name, 'Page', n.href]),
+  ['Hackathons', 'Section', '/experience/#hackathons'],
+  ...work.map((w) => [w.data.name, 'Project', `/work/${w.id}/`]),
+  ...posts.map((p) => [p.data.title, 'Post', `/writing/${p.id}/`]),
+  ['Resume', 'PDF', site.resume], ['Email me', site.email, `mailto:${site.email}`], ['GitHub', 'Link', site.github], ['LinkedIn', 'Link', site.linkedin],
+];
+---
+<dialog aria-label="Go to a page">
+  <input type="text" role="combobox" aria-expanded="true" aria-controls="menu-list" aria-autocomplete="list" aria-label="Go to" placeholder="Where do you want to go?" autocomplete="off" spellcheck="false" />
+  <ul id="menu-list" role="listbox" aria-label="Pages and links">{items.map(([name, kind, href], i) => <li role="option" id={`menu-${i}`} data-href={href} aria-selected="false">{name}<span>{kind}</span></li>)}</ul>
+  <p hidden>Nothing here with that name.</p>
+</dialog>
+<script>
+  const box = document.querySelector('dialog')!, input = box.querySelector('input')!, empty = box.querySelector('p')!;
+  const all = [...box.querySelectorAll<HTMLElement>('li')];
+  let shown = all, at = 0;
+  const mark = (i: number) => {
+    at = shown.length ? (i + shown.length) % shown.length : 0;
+    all.forEach((li) => li.setAttribute('aria-selected', String(li === shown[at])));
+    if (shown[at]) { input.setAttribute('aria-activedescendant', shown[at].id); shown[at].scrollIntoView({ block: 'nearest' }); } else input.removeAttribute('aria-activedescendant');
+  };
+  const filter = () => {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    shown = all.filter((li) => { const t = li.textContent!.toLowerCase(), ok = words.every((w) => t.includes(w)); li.hidden = !ok; li.style.display = ok ? '' : 'none'; return ok; });
+    empty.hidden = shown.length > 0; mark(0);
+  };
+  const open = () => { if (box.open) return box.close(); input.value = ''; filter(); box.showModal(); input.focus(); };
+  const go = (li?: HTMLElement) => { if (li) { box.close(); location.href = li.dataset.href!; } };
+  addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'k') { e.preventDefault(); open(); } });
+  input.addEventListener('input', filter);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); mark(at + 1); } else if (e.key === 'ArrowUp') { e.preventDefault(); mark(at - 1); }
+    else if (e.key === 'Enter') { e.preventDefault(); go(shown[at]); }
+  });
+  all.forEach((li) => { li.onclick = () => go(li); li.onpointermove = () => { const i = shown.indexOf(li); if (i !== at) mark(i); }; });
+  box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+  document.querySelectorAll<HTMLElement>('[data-menu]').forEach((b) => {
+    if (/Mac|iPhone|iPad/.test(navigator.userAgent)) b.querySelector('kbd')!.textContent = '\u2318 K';
+    b.onclick = open;
+  });
+</script>

@@ -1,0 +1,8 @@
+---
+/** A line drawing from src/drawings, placed in the page so it follows the theme. */
+const all = import.meta.glob('../drawings/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const { name } = Astro.props;
+const svg = all[`../drawings/${name}.svg`];
+if (!svg) throw new Error(`No drawing called ${name}.svg in src/drawings`);
+---
+<Fragment set:html={svg.trim()} />

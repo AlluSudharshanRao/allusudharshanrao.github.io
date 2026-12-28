@@ -1,0 +1,9 @@
+---
+import d from '@data/post-time.json';
+import { both } from '@/lib/chart';
+import { powerLine } from '@/lib/power-chart';
+const html = both((wide) => powerLine(wide, { series: [{ name: 'thin', points: d.close.instant }, { name: 'p', points: d.close.average }], H: [300, 280], top: 1000, end: 20, at: [0, 5, 10, 15, 20], limit: 700,
+  label: 'Twenty seconds of one GPU, read two ways. The short reading jumps as high as 948 watts. The one-second average stays below 560.' }));
+---
+<p class="keys"><span><i class="rd bar1"></i>snapshot</span><span><i class="wr bar1"></i>one-second average</span><span><i class="dash"></i>700 W limit</span></p>
+<Fragment set:html={html} />

@@ -1,0 +1,62 @@
+/* Landing page only. Everything, footer included, fits on one screen. */
+.first{--side:max(var(--gutter),calc((100vw - 108rem)/2 + var(--gutter)));--head:5rem;--foot:4rem;min-height:100svh;display:grid;grid-template:var(--head) 1fr auto/minmax(0,1fr);padding:0 var(--side);overflow:hidden}
+.first main{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 clamp(1.5rem,3vw,4rem);align-items:center;min-width:0;outline:none}
+.first header{min-height:0}.first footer{margin:0;padding:0;min-height:var(--foot)}
+.words{padding-bottom:1.5rem}
+h1{font:600 clamp(1.35rem,1.8vw,1.75rem)/1.2 "Space Grotesk","Grotesk Fallback",sans-serif;letter-spacing:-.01em;margin:0 0 clamp(1.5rem,4.5vh,3rem)}
+.say{font:500 clamp(2.5rem,min(5vw,10.5vh),5.5rem)/1.02 "Space Grotesk","Grotesk Fallback",sans-serif;letter-spacing:-.04em;margin:1.1rem 0 1.5rem -.04em;max-width:9.5em;text-wrap:balance}
+.sub{font-size:clamp(1.125rem,1.35vw,1.3125rem);line-height:1.45;max-width:31rem}
+.now{color:var(--muted);margin-top:.85rem;max-width:31rem}
+.go{margin-top:1.75rem}
+/* The stack. Everything in it is a share of its height, --h: the plates are 360 wide and 630 tall together. */
+.stack{--h:max(24rem,min(100svh - var(--head) - var(--foot) - .5rem,54rem,48.3vw));--w:calc(var(--h)*.5714);position:relative;display:grid;grid-template-columns:var(--w) 10.9rem;height:var(--h)}
+.plates{position:relative}
+.plates img{position:absolute;left:0;top:calc(var(--h)*(.1825*var(--i) - .0095));width:100%;height:auto;transition:translate .3s cubic-bezier(.2,.7,.2,1),opacity .25s}
+.stack ol{list-style:none;padding:calc(var(--h)*.066) 0 0;display:grid;grid-template-rows:repeat(5,calc(var(--h)*.1825))}.stack li{display:grid}
+/* The whole row is the link, plate included. */
+.stack a{position:relative;display:flex;flex-direction:column;justify-content:center;text-decoration:none;padding-left:1.25rem}.stack a::before{content:"";position:absolute;inset:0 0 0 calc(-1*var(--w))}
+.stack b{font:500 clamp(1.25rem,1.7vw,1.625rem)/1.2 "Space Grotesk","Grotesk Fallback",sans-serif;letter-spacing:-.025em}.stack small{font-size:1rem;color:var(--muted)}
+.stack a:hover b,.stack a:focus-visible b{text-decoration:underline;text-decoration-color:var(--mid);text-decoration-thickness:3px;text-underline-offset:.3em}
+/* Pointing at a layer lifts it and dims the others. */
+.stack:has(a:hover,a:focus-visible) img{opacity:.4}
+.stack:has(a.p0:hover,a.p0:focus-visible) img.p0,
+.stack:has(a.p1:hover,a.p1:focus-visible) img.p1,
+.stack:has(a.p2:hover,a.p2:focus-visible) img.p2,
+.stack:has(a.p3:hover,a.p3:focus-visible) img.p3,
+.stack:has(a.p4:hover,a.p4:focus-visible) img.p4{opacity:1;translate:0 -6px}
+/* The layers land once, the GPU first. */
+@media (prefers-reduced-motion:no-preference){.plates img{animation:land .55s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(.15s + (4 - var(--i))*.22s)}@keyframes land{from{opacity:0;transform:translateY(-22px)}}}
+@media (prefers-reduced-motion:reduce){.plates img{transition:none}}
+@media (min-width:52.01rem) and (max-height:53rem){.first{--head:4rem}.words{padding-bottom:0}.say{margin:.7rem 0 1rem -.04em}.go{margin-top:1.1rem}}
+/* Narrow screens: the text on top, and the stack takes whatever height is left. */
+@media (max-width:52rem){
+  .first{--head:3.5rem;--foot:3.25rem}
+  .first main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(10rem,1fr);gap:.75rem 0;align-items:stretch}
+  .words{padding:0}h1{margin:.4rem 0 0;font-size:1.25rem}.say{font-size:min(2.75rem,10.4vw);margin:.5rem 0 .75rem -.04em}
+  .now{font-size:.9375rem;line-height:1.45;margin-top:.5rem}.go{margin-top:.85rem}.go a{min-height:2.75rem}
+  .fit{container-type:size}.stack{--h:min(100cqh,44rem,(100cqw - 12rem)/.5714);grid-template-columns:var(--w) minmax(0,1fr)}
+  .stack a{flex-flow:row wrap;align-items:baseline;align-content:center;justify-content:start;gap:0 .45rem;padding-left:.5rem}.stack b{font-size:1rem;white-space:nowrap}.stack small{line-height:1.3;font-size:.8125rem;white-space:nowrap;margin-right:-3rem}
+  @container (min-height:15rem){.stack a{flex-flow:column;align-items:start;justify-content:center;padding-left:.75rem}.stack b{font-size:1.125rem}.stack small{font-size:.875rem}}
+  .first footer{gap:0 1.1rem;flex-wrap:nowrap}.first footer :is(span,[data-menu],a[href$=".pdf"]){display:none}.first footer [data-theme-toggle]{margin-left:auto}
+}
+@media (max-width:23rem){.first footer{gap:0 .8rem;font-size:.875rem}.first footer button{padding:.3rem .75rem;font-size:.875rem}}
+@media (max-width:22rem){.stack a{gap:0 .3rem}.stack b{font-size:.9375rem}.stack small{font-size:.75rem;letter-spacing:-.01em}}
+/* The labels already say this, so on phones the space goes to the picture. */
+@media (max-width:52rem) and (max-height:50rem){.sub{display:none}}
+
+/* The background: server racks on the left that fade out before the stack begins. Glossy in the dark theme, matte in the light one. */
+.first{--pic:image-set(url(/racks/light-1267.webp) 1x,url(/racks/light-2112.webp) 2x);--fade:20%;--veil:86%;position:relative;isolation:isolate}
+:root[data-theme=dark] .first{--pic:image-set(url(/racks/dark-1267.webp) 1x,url(/racks/dark-2112.webp) 2x);--fade:8%;--veil:80%}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .first{--pic:image-set(url(/racks/dark-1267.webp) 1x,url(/racks/dark-2112.webp) 2x);--fade:8%;--veil:80%}}
+/* Fades in the page's color end the picture before the stack and keep the words, the menu and the footer easy to read. */
+.first::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(color-mix(in srgb,var(--bg) 78%,transparent) 2.8rem,transparent 6rem),linear-gradient(0deg,color-mix(in srgb,var(--bg) 88%,transparent) 3.6rem,transparent 6rem),radial-gradient(ellipse 40rem 20rem at 26% 53%,color-mix(in srgb,var(--bg) var(--veil),transparent) 48%,transparent),linear-gradient(90deg,color-mix(in srgb,var(--bg) var(--fade),transparent) 22%,var(--bg) 57%),var(--pic) left center/max(66vw,124svh) auto no-repeat}
+@media (max-width:52rem){.first::before{background:linear-gradient(color-mix(in srgb,var(--bg) 66%,transparent) 42%,transparent),linear-gradient(color-mix(in srgb,var(--bg) var(--fade),transparent) 12%,var(--bg) 46%),var(--pic) left top/max(100vw,89svh) auto no-repeat}}
+@media (max-width:44rem){.first{--pic:image-set(url(/racks/light-900.webp) 1x,url(/racks/light-1267.webp) 2x)}
+:root[data-theme=dark] .first{--pic:image-set(url(/racks/dark-900.webp) 1x,url(/racks/dark-1267.webp) 2x)}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .first{--pic:image-set(url(/racks/dark-900.webp) 1x,url(/racks/dark-1267.webp) 2x)}}}
+@media (min-width:122rem){.first{--pic:url(/racks/light-2112.webp)}
+:root[data-theme=dark] .first{--pic:url(/racks/dark-2112.webp)}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .first{--pic:url(/racks/dark-2112.webp)}}}
+/* The name sits above the veil, so it gets a small one of its own. */
+@media (min-width:52.01rem){.words h1{position:relative}.words h1::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-1.75rem auto -1.75rem -4rem;width:25rem;background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 66%,transparent) 62%,transparent)}}
+@media (forced-colors:active){.words h1::before,.first::before{content:none}}

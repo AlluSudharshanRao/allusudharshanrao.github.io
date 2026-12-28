@@ -1,0 +1,8 @@
+---
+/** JobDx answers with and without the verifier. set: "own" or "outside". */
+import ShareBars from './ShareBars.astro';
+import d from '@data/post-verifier.json';
+const { set } = Astro.props;
+const rows = [['With the check', 'with'], ['Without it', 'without']].map(([name, k]) => { const r = d[`${set}_${k}`], values = [r.right, r.wrong, r.person]; return { name, values, text: values.map(String) }; });
+---
+<ShareBars names={['Right', 'Wrong', 'Person']} phone={['right', 'wrong', 'person']} keys={['right answer given', 'wrong answer given', 'sent to a person']} colors={['wr', 'rd', 'id']} first="JobDx" rows={rows} />

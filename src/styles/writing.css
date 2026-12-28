@@ -1,0 +1,5 @@
+/* Writing list. */
+h1{max-width:14em}.back{stroke:var(--text);stroke-width:1.75}.gray{fill:var(--edge)}
+.posts .card{gap:1.5rem}.posts svg{max-width:26rem}.posts .full{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,3.6vw,4rem);align-items:center}.posts .full svg{order:1;max-width:none}.posts .full h3{font-size:clamp(1.6rem,2.34vw,2.375rem)}
+.note{color:var(--muted);font-size:.9375rem;margin-top:1.25rem;max-width:42rem}
+@media (max-width:44rem){.posts .full{grid-template-columns:minmax(0,1fr)}.posts .full svg{order:0}}

@@ -1,0 +1,20 @@
+{
+ "source": "Simulator reports/b2_baselines_x9/output/B2_BY_SIZE.md, typical error in energy above idle, percent",
+ "rows": [
+  {
+   "name": "Small, 1 to 3 billion parameters",
+   "mine": 2.0,
+   "other": 22.9
+  },
+  {
+   "name": "Medium, 7 to 9 billion",
+   "mine": 2.0,
+   "other": 2.6
+  },
+  {
+   "name": "Large, 12 to 70 billion",
+   "mine": 3.5,
+   "other": 6.1
+  }
+ ]
+}

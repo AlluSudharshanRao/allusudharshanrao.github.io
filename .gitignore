@@ -1,5 +1,5 @@
-.DS_Store
-Thumbs.db
-
-# Local reference papers — not published to GitHub Pages
-docs/
+node_modules/
+dist/
+.astro/
+test-results/
+art/out/

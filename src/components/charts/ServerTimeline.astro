@@ -1,0 +1,25 @@
+---
+/** Eleven seconds of the H100 run: requests as bars, power as a line. */
+import live from '@data/live-h100.json';
+import requests from '@data/requests-h100.json';
+import post from '@data/post-server.json';
+import { both, gridLines, n1, pathOf, range, svg, ticks } from '@/lib/chart';
+const { a, b, reads } = post.window;
+const draw = (wide: boolean) => {
+  const [W, H] = wide ? [760, 330] : [350, 330], L = 46, B = 26, top = 26, y0 = top + 13 * 2 + 44;
+  const X = (t: number) => L + (Math.min(Math.max(t, a), b) - a) / (b - a) * (W - L - 6), Y = (v: number) => H - B - v / 800 * (H - B - y0);
+  const free = Array(9).fill(0); let bars = '';
+  for (const [s, d] of requests) {
+    if (s + d < a || s > b) continue;
+    const k = free.findIndex((f) => f <= s); free[k] = s + d + .1;
+    bars += `<rect class="o" x="${n1(X(s))}" y="${top + k * 13}" width="${n1(Math.max(3, X(s + d) - X(s)))}" height="7" rx="3.5"/>`;
+  }
+  for (const [s, e] of reads) bars += `<rect class="r" x="${n1(X(s) - 1)}" y="${top - 4}" width="${n1(Math.max(3, X(e) - X(s)))}" height="30" rx="1.5"/>`;
+  const line = live.power.filter(([t]) => t >= a && t <= b).map(([t, w]) => [X(t), Y(w)] as [number, number]);
+  return svg(wide, W, H, 'Eleven seconds of the recording. Power sits near 450 watts while answers are being written, jumps at some prompts, and falls to about 118 watts when nothing is running.',
+    gridLines([0, 200, 400, 600, 800], Y, L, W - 6) + bars + `<text x="${L}" y="${y0 - 14}">Power, in watts</text><path class="p" d="${pathOf(line)}"/>`
+    + ticks(wide ? range(a, b) : [a, a + 3, a + 6, a + 9, b], X, H - 5, (t) => `${t - a}${t === b ? ' s' : ''}`) + `<text x="${L}" y="12">Answers being written</text>`);
+};
+---
+<p class="keys"><span><i class="wr bar1"></i>one answer being written</span><span><i class="rd tick"></i>a prompt being read</span></p>
+<Fragment set:html={both(draw)} />

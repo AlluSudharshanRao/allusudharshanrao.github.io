@@ -1,0 +1,89 @@
+---
+import Page from '@/layouts/Page.astro';
+import End from '@/components/End.astro';
+import Intro from '@/components/Intro.astro';
+import { person } from '@/lib/person';
+import { site } from '@/lib/site';
+// The page's own styles come last, so they win over the shared ones.
+import '@/styles/experience.css';
+/** Facts here come from the resume. Newest first. */
+const jobs = [
+  {
+    title: 'Student Researcher', place: 'New York University', where: 'New York, USA', dates: 'June 2026 to now',
+    say: 'I built a simulator that predicts how much power and energy a GPU will use while it serves an LLM.',
+    points: [
+      'It models how vLLM schedules requests, its KV cache, the CUDA kernels and the GPU’s power limit. On 40 minutes of real Azure traffic, its predictions were within 3% on an A100.',
+      'A 20-minute calibration run moves it to another GPU, and works for any model. On an H100, its energy was 2 to 3% off.',
+      'I cut the error in H100 step times from 11% to 1.4%. I locked my predictions before each test, then found and fixed three causes.',
+      'I measured six types of NVIDIA GPU, from the A100 to the B200, on NYU’s computing cluster with Slurm.',
+      'I made it about twice as fast, so 40 minutes of traffic takes about 40 seconds. It now has 549 tests.',
+    ],
+    link: ['See the simulator', '/work/gpu-power-simulator/'],
+  },
+  {
+    title: 'Research Assistant', place: 'National Institute of Technology Sikkim', where: 'Sikkim, India', dates: 'June 2024 to July 2025',
+    say: 'I worked on two problems, and each one became an IEEE paper.',
+    points: [
+      'I designed a way to balance load in networks run by several controllers, by moving switches between them. It used resources 33.6% better and had 37.3% less imbalance than the methods I compared it with.',
+      'I built a PyTorch pipeline for MRI scans, then trained and compared 10 CNN and Transformer models that sort them into four classes for Alzheimer’s detection.',
+    ],
+    link: ['See the papers', '/writing/#papers'],
+  },
+  {
+    title: 'Software Engineer', place: 'Zessta Software Services', where: 'Hyderabad, India', dates: 'June to August 2024',
+    say: 'I worked on data pipelines and deployment.',
+    points: [
+      'I automated how data is extracted, transformed and checked, which made it about 30% more efficient.',
+      'I put an interview and coding-assessment platform into containers and deployed it on Kubernetes. I also added SonarQube quality checks to its CI/CD pipeline.',
+    ],
+  },
+  {
+    title: 'Data Science Intern', place: 'Intellithink Industrial IoT', where: 'Bengaluru, India', dates: 'June to August 2023',
+    say: 'I worked in R&D on telling how healthy a machine’s bearings are.',
+    points: ['I built a pipeline on NASA’s vibration data using FFT and PCA, and compared ARIMA, DBN and LSTM models on it.'],
+  },
+] as { title: string; place: string; where: string; dates: string; say: string; points: string[]; link?: [string, string] }[];
+/** What each one does comes from its repository. "I" is only used for work in my own commits. */
+const hackathons = [
+  {
+    name: 'DropGuard', event: 'Gemini 4 NYC Hackathon', date: 'November 2026', href: 'https://github.com/AlluSudharshanRao/DropGuard',
+    say: 'Breaks an online store’s AI agents on purpose, to see which ones notice. It gives them wrong prices, false reports and fake refund requests in the middle of a flash sale.',
+  },
+  {
+    name: 'FloodIQ', event: 'NVIDIA Spark Hack Series, New York', date: 'April 2026', href: 'https://github.com/Abhinaykrishna2/NVIDIAxACER/tree/sudharshan',
+    say: 'Shows which blocks in the Bronx could flood in a heavy storm, and an LLM writes advice for planners. My branch has the backend, the dashboard and the data pipeline. I also got a 32B model running on the GPU of the Acer machine we were given.',
+  },
+  {
+    name: 'Mirror', event: 'NYC Build With AI, Google at NYU', date: 'March 2026', href: 'https://github.com/JnanasreeKonda/Mirror',
+    say: 'A Chrome extension that finds clothes from a picture. You capture an image, say or type what you want, and Gemini helps find similar items to buy.',
+  },
+  {
+    name: 'ARCH-AI', event: 'CogniChip Hackathon, NYU', date: 'February 2026', href: 'https://github.com/JnanasreeKonda/ARCH-AI_AI-Powered-Hardware-Optimization',
+    say: 'Searches for better hardware designs with reinforcement learning and an LLM. I connected Yosys, the tool that turns each design into logic gates so it can be measured, and added the dashboard and charts.',
+  },
+];
+---
+<Page title={`Experience of ${site.name}`} description="Student researcher at NYU working on LLM serving and GPUs. Before that, research at NIT Sikkim, software and data science roles, and four hackathons." image="experience" jsonLd={person}>
+<Intro plate="network"><h1>Where I’ve worked, and what I built there.</h1></Intro>
+<ol class="cards jobs">
+  {jobs.map((j) => <li class:list={['card', { full: j.points.length > 1 && j.link, fold: j.points.length > 2 }]}>
+    <div><p class="date">{j.dates}</p><h2>{j.title}</h2><p class="place">{j.place}<br />{j.where}</p><p class="say">{j.say}</p></div>
+    <ul>{j.points.map((p, i) => <li class:list={{ extra: i > 1 }}>{p}</li>)}</ul>
+    {j.points.length > 2 && <button type="button" class="rest" aria-expanded="false"><span data-word>Show {j.points.length - 2} more</span><span class="sr"> about {j.title}</span></button>}
+    {j.link && <p class="more"><a class="hit" href={j.link[1]}>{j.link[0]}</a></p>}
+  </li>)}
+</ol>
+<h2 id="hackathons">Hackathons</h2>
+<p class="intro">All four were team projects.</p>
+<ol class="cards">
+  {hackathons.map((h) => <li class="card"><p class="date">{h.date}</p><h3><a class="hit" href={h.href}>{h.name}</a></h3><p class="place">{h.event}</p><p>{h.say}</p></li>)}
+</ol>
+<End title="I’m looking for full-time roles from June 2027, and internships in spring 2027." main={['Email me', `mailto:${site.email}`]} other={['Resume', site.resume]} />
+</Page>
+<script>
+  // On phones a long card shows its first two points, and the button shows the rest.
+  document.querySelectorAll<HTMLButtonElement>('.rest').forEach((b) => {
+    const word = b.querySelector('[data-word]')!, more = word.textContent;
+    b.onclick = () => { const open = b.closest('.card')!.classList.toggle('open'); b.setAttribute('aria-expanded', String(open)); word.textContent = open ? 'Show less' : more; };
+  });
+</script>

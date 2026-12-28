@@ -1,0 +1,13 @@
+---
+/** Exact search against the tuned index, four times slower than real life. Data: data/search.json */
+import d from '@data/search.json';
+const fast = d.speed[1].p95_ms, slow = d.speed.at(-1)!.p95_ms;
+const rows = [{ name: 'Tuned index', ms: fast, text: `${fast.toFixed(1)} ms` }, { name: 'Exact search', ms: slow, text: `${slow.toFixed(0)} ms` }];
+---
+<div class="race" role="img" aria-label={`Exact search takes ${rows[1].text}. The tuned index takes ${rows[0].text}.`}>
+  {rows.map((r, i) => <><p><span>{r.name}</span><span>{r.text}</span></p><div class="track"><i class:list={{ slow: i === 1 }} style={`--t:${Math.round(r.ms * 4)}ms;--w:${(r.ms / slow * 100).toFixed(1)}%`}></i></div></>)}
+</div>
+<button type="button" data-race>Run it again</button>
+<script>
+  document.querySelector<HTMLElement>('[data-race]')!.onclick = (e) => { const f = (e.target as HTMLElement).closest('figure')!; f.classList.add('wait'); void f.offsetWidth; f.classList.remove('wait'); };
+</script>

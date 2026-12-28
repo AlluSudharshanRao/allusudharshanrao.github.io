@@ -1,0 +1,25 @@
+/* Posts and their charts. */
+.crumb{color:var(--muted);margin-top:clamp(1rem,3.6vh,2.5rem)}.crumb+h1{margin-top:1rem;margin-bottom:1rem;max-width:15em}.meta{color:var(--muted);margin-bottom:clamp(2rem,4.5vh,3.5rem)}
+.post .meta{font-size:1.125rem}.post>p,.post>ul{max-width:42rem;font-size:1.125rem;line-height:1.65;margin-top:1.1rem}.post>ul{padding-left:1.2rem}.post li{margin-top:.6rem}.post h2{margin-top:clamp(3.5rem,8.1vh,5.5rem);margin-bottom:0;font-size:clamp(1.625rem,2.25vw,2.25rem);max-width:20em}.post .lede{font-size:clamp(1.25rem,1.44vw,1.4rem);line-height:1.5;margin-top:0}
+.fig{margin:2.25rem 0;max-width:56rem}.fig figcaption{color:var(--muted);font-size:.9375rem;line-height:1.5;margin-top:1rem;max-width:42rem}.fig svg{max-width:none;overflow:visible}.tallonly{display:none!important}
+.fig svg text{font-size:13px;fill:var(--muted)}.fig svg .q{fill:var(--text)}.fig .g{stroke:var(--edge);opacity:.3}.fig .o{fill:var(--mid)}.fig .r{fill:var(--text)}.fig .p{fill:none;stroke:var(--mid);stroke-width:2.25;stroke-linejoin:round}.fig .dots{fill:var(--mid);fill-opacity:.45}.fig .ref{stroke:var(--text);stroke-width:1.5}
+.keys{display:flex;flex-wrap:wrap;gap:.3rem 1.5rem;margin-bottom:.9rem;font-size:.9375rem}.keys i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:.5rem;vertical-align:-2px}.keys .bar1{width:18px;height:7px;border-radius:4px;vertical-align:2px}.keys .tick{width:4px;height:16px;border-radius:1px}
+.rd{background:var(--text)}.wr{background:var(--mid)}.id{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--edge)}
+.fig table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.fig th,.fig td{text-align:left;font-weight:400;padding:.55rem .75rem .55rem 0;border-top:1px solid color-mix(in srgb,var(--edge) 30%,transparent)}.fig thead th{border:0;color:var(--muted);font-size:.9375rem;vertical-align:bottom}.fig .n{white-space:nowrap}
+.bar{display:flex;gap:2px;height:22px;min-width:9rem}.bar i{width:var(--w);min-width:3px;border-radius:3px}.sp td:nth-child(2){width:58%}
+.jb{width:48%}.jb span{display:inline-block;width:4.5rem}.jb i{display:inline-block;height:12px;border-radius:0 4px 4px 0;background:var(--mid);width:calc(var(--w)*.7);vertical-align:-1px}
+@media (max-width:44rem){.wideonly{display:none!important}.tallonly{display:block!important}.sp thead{position:absolute;clip-path:inset(50%)}.sp tr{display:grid;grid-template-columns:auto auto 1fr;gap:.3rem 1.5rem;padding:.8rem 0;border-top:1px solid color-mix(in srgb,var(--edge) 30%,transparent)}.sp th,.sp td{border:0;padding:0}.sp th,.sp td:nth-child(2){grid-column:1/-1;width:auto}.sp tbody,.sp{display:block}.sp .n::before{content:attr(data-name) " "}.sp .n{font-size:.9375rem;white-space:normal}.jb{width:38%}.jb span{display:block}.jb i{width:var(--w)}}
+@media (max-width:23rem){.sp .n:nth-child(n){font-size:.875rem}.sp tr{column-gap:.7rem}.fig th,.fig td{padding-right:.4rem;font-size:.9375rem}.fig .jb{width:30%}}
+
+/* Training */
+.ring ol{list-style:none;padding:0;max-width:34rem}.ring li+li{margin-top:2rem}.ring li p{min-height:3.2em;font-size:1.0625rem}.ring .live li{display:none;margin:0}.ring .live li.on{display:block}.ring table{table-layout:fixed;margin-top:.5rem}.ring td,.ring th{text-align:center!important;padding:.6rem .2rem!important}.ring th:first-child{text-align:left!important}
+.ring td.hit{box-shadow:inset 0 0 0 2px var(--mid);border-radius:6px}.ring td.done{font-weight:700}.step{display:flex;gap:.75rem;margin-top:1.25rem}.step[hidden]{display:none}.step button{font:inherit;color:var(--text);background:none;border:1px solid var(--edge);border-radius:99px;padding:.55rem 1.2rem;min-height:44px;cursor:pointer}.step button[aria-disabled=true]{opacity:.45;cursor:default}
+.fig .w{fill:none;stroke:var(--edge);stroke-width:1.5}.log{font:.9375rem/1.8 "IBM Plex Mono",monospace;overflow-x:auto;border-block:1px solid color-mix(in srgb,var(--edge) 40%,transparent);padding:1rem 0;white-space:pre-wrap}
+
+/* Time and frequency */
+.fig .thin{fill:none;stroke:var(--text);stroke-width:1.25;stroke-linejoin:round}.keys .dash{width:20px;height:0;border-radius:0;border-top:2px dashed var(--text);vertical-align:4px}.fig svg+svg+svg{margin-top:1.5rem}.cap{font-weight:500;margin:1.75rem 0 .6rem}.win{max-width:36rem}.win .jb{width:60%}
+
+/* OpenG2G */
+.viol{max-width:44rem}.viol caption{text-align:left;font-weight:500;margin-bottom:.5rem}.viol .grp{font-weight:500;padding-top:1.4rem;border:0}.viol .jb{width:64%}.jb i.none{background:var(--edge)}.win{max-width:44rem}
+.post .crumb{font-size:1rem}.win{max-width:36rem}
+.win.broad{max-width:44rem}

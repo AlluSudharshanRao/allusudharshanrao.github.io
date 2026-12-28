@@ -1,0 +1,28 @@
+---
+/** Diagram from data/architecture.json. Without JavaScript, every part's explanation is listed below it. */
+import '@/styles/architecture.css';
+import { architecture } from '@/lib/architecture';
+const { id, first = 0 } = Astro.props;
+const d = architecture(id);
+---
+<figure class="arch" data-first={first}>
+  <p class="hint">Select any part to see what it does.</p>
+  <Fragment set:html={d.wide} /><Fragment set:html={d.tall} />
+  <ul class="parts" aria-live="polite">{d.parts.map((p, i) => <li class:list={{ on: i === first }}><h3>{p[1]}</h3><p>{p[3]}</p></li>)}</ul>
+</figure>
+<script>
+  document.querySelectorAll<HTMLElement>('.arch').forEach((a) => {
+    const boxes = [...a.querySelectorAll<SVGGElement>('.part')], items = [...a.querySelectorAll('.parts li')];
+    const pick = (i: number) => {
+      boxes.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.part! === i)));
+      items.forEach((l, k) => l.classList.toggle('on', k === i));
+    };
+    boxes.forEach((b) => {
+      const i = +b.dataset.part!;
+      b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0');
+      b.onclick = () => pick(i);
+      b.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i); } };
+    });
+    a.classList.add('live'); pick(+a.dataset.first!);
+  });
+</script>

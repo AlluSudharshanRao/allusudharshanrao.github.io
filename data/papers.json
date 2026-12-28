@@ -1,0 +1,14 @@
+[
+ {
+  "venue": "COMSNETS 2025",
+  "id": "10885650",
+  "title": "Adaptive Load Balancing for Distributed Multi-Controller SDNs through Switch Migration Strategy",
+  "text": "Big networks can be run by several controllers. When one gets too busy, this method moves some of its switches to another. With Bipal Khanal and Md. Sarfaraj Alam Ansari."
+ },
+ {
+  "venue": "IATMSI 2025",
+  "id": "10984866",
+  "title": "Towards Accessible Neurodegenerative Disease Diagnostics: Deep Learning Models for Alzheimer’s Detection",
+  "text": "Deep learning models that look for signs of Alzheimer’s in MRI scans. With Bam Bahadur Sinha."
+ }
+]

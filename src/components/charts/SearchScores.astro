@@ -1,0 +1,15 @@
+---
+/** Ranking scores. set: "training" or "final". Highlighted rows are the ones that matter for the text. */
+import d from '@data/search.json';
+const m = d.mrr, { set } = Astro.props;
+const all = {
+  training: { head: ['Wrong answers used in training', 'Ranking score'], top: .32, rows: [
+    ['No training', '', m['none (starting model)']], ['Keyword matches', '', m['bm25-negatives']], ['Random passages', '', m['random-negatives']],
+    ['Keyword matches, filtered', '', m['filtered-negatives'], true], ['The model\u2019s own top picks, filtered', 'the one I used', m['dense-negatives'], true]] },
+  final: { head: ['6,980 test questions', 'Ranking score'], top: .44, rows: [
+    ['Keyword search', 'BM25', m['BM25']], ['Before my training', 'e5-small-unsupervised', m['Starting model, before training']], ['After my training', '', m['Trained retriever (dense-negatives)'], true],
+    ['The authors\u2019 trained version', 'e5-small-v2', m['E5-small-v2, trained by its authors']], ['My model, plus a reranker', 'a published model that re-sorts the top 100', m['Trained retriever + reranker, depth 100'], true]] },
+}[set as 'training' | 'final'];
+---
+<table class="one"><thead><tr><th scope="col">{all.head[0]}</th><th scope="col">{all.head[1]}</th></tr></thead>
+<tbody>{all.rows.map(([name, sub, v, me]: any) => <tr class:list={{ me }}><th scope="row">{name}{sub && <small>{sub}</small>}</th><td><span>{v.toFixed(3)}</span><i style={`--w:${(v / all.top * 100).toFixed(1)}%`}></i></td></tr>)}</tbody></table>

@@ -1,0 +1,44 @@
+---
+/** Try the project's own release rules. The scores are examples to change, not results. */
+import Drawing from '../Drawing.astro';
+const tones = [['formal', 'Formal', 90], ['friendly', 'Friendly', 85], ['neutral', 'Neutral', 50]] as const;
+const presets = [['90,85,50,1', 'Weak at one tone'], ['82,78,75,1', 'Good at all three'], ['82,78,75,0', 'Breaks when it runs']];
+const rules = [['avg', 'The average score is at least 0.70'], ['worst', 'No single tone scores below 0.55'], ['smoke', 'The canary answers a test message']];
+---
+<section class="run gate" aria-label="Release checks you can try">
+  <div class="presets">{presets.map(([m, name]) => <button type="button" data-m={m}>{name}</button>)}</div>
+  <Drawing name="release-path" />
+  <div class="ctl"><p class="note" style="margin:0 0 1rem">Score for each tone, from 0 to 1</p>
+    {tones.map(([id, name, v]) => <div class="s"><label for={id}>{name}</label><output for={id}></output><input id={id} type="range" min="0" max="100" step="1" value={v} /></div>)}
+    <label class="tick"><input type="checkbox" id="smoke" checked />It answers a test message</label></div>
+  <ol class="rules">{rules.map(([k, t]) => <li data-rule={k}><i aria-hidden="true"></i><span>{t}</span><em></em></li>)}</ol>
+  <p class="verdict" aria-live="polite"></p>
+</section>
+<script>
+  // @ts-nocheck
+  
+
+
+  const $ = s => document.querySelector(s), tones = ['formal', 'friendly', 'neutral'], smoke = $('#smoke'), presets = [...document.querySelectorAll('[data-m]')];
+  const f = v => (v / 100).toFixed(2);
+  function rule(k, state, note) { const li = $(`[data-rule=${k}]`); li.className = state; li.lastElementChild.textContent = note; }
+  function check() {
+    const v = tones.map(t => +$('#' + t).value), sum = v[0] + v[1] + v[2], low = Math.min(...v), name = tones[v.indexOf(low)];
+    tones.forEach((t, i) => { $(`output[for=${t}]`).textContent = f(v[i]); $('#' + t).setAttribute('aria-valuetext', f(v[i])); });
+    // Compare whole hundredths, so 0.70 passes and 0.697 doesn't get rounded up to it.
+    const avgOk = sum >= 210, lowOk = low >= 55, scores = avgOk && lowOk, live = scores && smoke.checked;
+    const avg = (Math.floor(sum / 3 * 10) / 1000).toFixed(avgOk ? 2 : 3);
+    rule('avg', avgOk ? 'ok' : 'no', avg); rule('worst', lowOk ? 'ok' : 'no', `${name} ${f(low)}`);
+    rule('smoke', !scores ? '' : live ? 'ok' : 'no', !scores ? 'not reached' : live ? 'answered' : 'no answer');
+    const at = !scores ? 1 : live ? 3 : 2;
+    document.querySelectorAll('[data-at]').forEach(g => g.classList.toggle('on', +g.dataset.at <= at));
+    $('.verdict').textContent = live ? 'Released. Production restarts with the new model.'
+      : scores ? 'Stopped at the canary. People keep using the old model.'
+      : avgOk ? `Stopped. The average looks fine, but it isn’t good enough at the ${name} tone.`
+      : 'Stopped. The average is too low, so it never reaches the canary.';
+    const now = [...v, +smoke.checked].join();
+    presets.forEach(b => b.setAttribute('aria-pressed', b.dataset.m === now));
+  }
+  presets.forEach(b => b.onclick = () => { const m = b.dataset.m.split(','); tones.forEach((t, i) => $('#' + t).value = m[i]); smoke.checked = m[3] === '1'; check(); });
+  tones.forEach(t => $('#' + t).oninput = check); smoke.onchange = check; check();
+</script>

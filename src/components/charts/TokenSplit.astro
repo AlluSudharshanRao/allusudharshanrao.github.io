@@ -1,0 +1,8 @@
+---
+import ShareBars from './ShareBars.astro';
+import d from '@data/post-server.json';
+const tokens = d.tokens.map((v) => v / (d.tokens[0] + d.tokens[1]) * 100);
+const text = (v: number) => (v >= 1 ? `${v.toFixed(0)}%` : v ? 'under 1%' : '\u2013');
+const rows = [['Tokens', [...tokens, 0]], ['Time', d.seconds.map((s) => s / 6)], ['Energy', d.energy_pct]].map(([name, values]) => ({ name, values, text: (values as number[]).map(text) })) as any;
+---
+<ShareBars names={['Reading', 'Writing', 'Idle']} phone={['reading', 'writing', 'idle']} keys={['reading', 'writing', 'idle']} colors={['rd', 'wr', 'id']} first="Share of" rows={rows} />

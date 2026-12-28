@@ -1,0 +1,122 @@
+{
+ "source": "JobDx incident 517e9edf (case OOM-01), run 20261220-033139-vllm-638598, version 2",
+ "steps": [
+  {
+   "title": "A training job dies",
+   "text": "This alert is all JobDx gets.",
+   "parts": [
+    [
+     "code",
+     "Slurm job train-8b ended FAILED 1:0\nnode: gn001"
+    ]
+   ]
+  },
+  {
+   "title": "The supervisor makes a plan",
+   "text": "It lists five possible causes, then gives each agent one question.",
+   "parts": [
+    [
+     "asks",
+     [
+      [
+       "Logs",
+       "“What was the last error message before the job failed?”"
+      ],
+      [
+       "Metrics",
+       "“Were there any GPU memory issues or NCCL timeouts during the job run?”"
+      ],
+      [
+       "Settings",
+       "“What is the batch size and sequence length configuration for the job?”"
+      ],
+      [
+       "Runbooks",
+       "“Are there any known issues with the current model and parallelism configuration?”"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "title": "Four agents look at once",
+   "text": "The log says the GPU ran out of memory. The metrics agent isn’t convinced.",
+   "parts": [
+    [
+     "code",
+     "torch.OutOfMemoryError: CUDA out of memory.\nTried to allocate 3.75 GiB."
+    ],
+    [
+     "code",
+     "--batch-size 96 --max-seq-len 1024"
+    ],
+    [
+     "quote",
+     "Metrics: “GPU memory usage spiked but did not exceed capacity.”"
+    ]
+   ]
+  },
+  {
+   "title": "A first diagnosis",
+   "text": "The training batch was too large for the GPU. The model is 90% sure, and points to three log lines.",
+   "parts": [
+    [
+     "quote",
+     "“The batch size and sequence length configuration did not fit into the GPU memory.”"
+    ]
+   ]
+  },
+  {
+   "title": "The verifier says no",
+   "text": "It reads every cited line again. They hold up, but the metrics agent’s finding contradicts them.",
+   "parts": [
+    [
+     "code",
+     "decision: need_more_evidence"
+    ],
+    [
+     "text",
+     "It sends the metrics agent a question:"
+    ],
+    [
+     "quote",
+     "“Did GPU memory usage spike just before the CUDA out-of-memory error occurred?”"
+    ]
+   ]
+  },
+  {
+   "title": "The metrics agent looks again",
+   "text": "It’s the same data as before. Asked the right question, it now sees that memory spiked just before the crash.",
+   "parts": [
+    [
+     "drawing",
+     "jobdx-memory"
+    ]
+   ]
+  },
+  {
+   "title": "The verifier accepts",
+   "text": "The cause is the same and the model is a little less sure, at 85%. But the memory graph now supports it.",
+   "parts": [
+    [
+     "quote",
+     "“There is no direct contradiction from the evidence provided.”"
+    ]
+   ]
+  },
+  {
+   "title": "An engineer decides",
+   "text": "JobDx suggests a smaller batch or shorter sequences. Nothing changes until a person approves.",
+   "parts": [
+    [
+     "text",
+     "The diagnosis was right, but the benchmark didn’t accept the suggested fix."
+    ],
+    [
+     "text",
+     "The whole run took 87 seconds, 19 tool calls and 13 model calls."
+    ]
+   ]
+  }
+ ]
+}

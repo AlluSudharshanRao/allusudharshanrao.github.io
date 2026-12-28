@@ -1,0 +1,5 @@
+---
+/** One big number. Plain numbers count up once when they come into view. */
+const { big, vs } = Astro.props;
+---
+<div><p class="res"><strong data-count>{big}</strong>{vs && <> <span>{vs}</span></>}</p><p class="what"><slot /></p></div>

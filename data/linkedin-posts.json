@@ -1,0 +1,14 @@
+[
+ {
+  "date": "December 2026",
+  "id": "7538638845672738816",
+  "title": "Six NVIDIA GPU generations, one simple test",
+  "text": "I ran the same load on six types of GPU. On most of them, the usual power reading smooths away the bursts, which ran 25 to 40% above the steady level."
+ },
+ {
+  "date": "December 2026",
+  "id": "7535777404817063939",
+  "title": "What actually drives GPU energy in LLM serving",
+  "text": "What I learned from measuring an A100. A faster server doesn’t make a step use less energy. It uses about the same energy in less time, at higher power."
+ }
+]

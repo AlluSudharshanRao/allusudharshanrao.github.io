@@ -1,0 +1,65 @@
+---
+title: "Why I kept a check that costs right answers"
+description: "JobDx reads the logs of a failed GPU job and says what went wrong. Before it answers, one more step tries to prove it wrong. That check throws away some right answers. I kept it anyway."
+topic: "AI agents"
+date: 2026-12-26
+order: 2
+plate: "agents"
+summary: "JobDx has a verifier that can reject a diagnosis. It throws away some right answers too. The drawing shows why I kept it: wrong answers passed on, out of 150 logs from outside."
+ask: "Would you have kept it? Tell me what you’d do."
+---
+
+import AnswerBars from '@/components/charts/AnswerBars.astro';
+
+<Lede>JobDx reads the logs of a failed GPU job and says what went wrong. Before it answers, one more step tries to prove it wrong. That check throws away some right answers. I kept it anyway.</Lede>
+
+A wrong diagnosis is worse than none. If the tool says “you ran out of memory” and it was really a broken network link, you change the wrong setting, wait in the queue again, and watch the job fail again. “I don’t know, please look at this” is a better answer than that.
+
+## What the check does
+
+By this point JobDx has a diagnosis and a list of log lines and readings that support it. The check has two parts.
+
+- **Fixed rules.** Does every line it points to still exist, and say the same thing? Is there any evidence from the job itself, not just from a runbook?
+- **A second opinion.** A model goes through the lines one by one, looks for anything that speaks against the diagnosis, and then decides.
+
+If the model wants more evidence, JobDx looks once more. If the diagnosis still doesn’t hold up, it goes to a person. Either way, no fix runs until someone approves it.
+
+## On my own test cases, it looked like a bad trade
+
+I have 31 test cases, each a failed job with a known cause. I wrote 26 of them, and captured 5 from real failures. I ran each one three times, with the check and without it.
+
+<Figure caption="93 answers each. Some of the ones sent to a person were the right call, because their cause isn’t on JobDx’s list."><AnswerBars set="own" /></Figure>
+
+The check stopped three wrong answers and cost eight right ones. It also made JobDx slower, from 44 seconds to 56 for a typical case, and raised the cost from $0.0057 to $0.0082. With so few cases, the difference could even be luck. If this were my only test, I might have removed it.
+
+## On logs I didn’t write, it was a good one
+
+Then I tried 150 logs from [GPUAlert](https://arxiv.org/abs/2607.01409), another project that publishes labelled failures. In 110 of them, the cause isn’t on JobDx’s list at all. The right answer there is “I don’t know”.
+
+<Figure caption="150 logs, one run each."><AnswerBars set="outside" /></Figure>
+
+Without the check, JobDx gave 36 wrong answers. With it, 19. The price was five right ones. The gap was 11 points, and it stayed clear of zero when I resampled the logs (between 5 and 19 points).
+
+My own cases were too friendly. Most had a cause JobDx knew, so guessing usually worked. Real failures aren’t like that, and guessing is where a check earns its place.
+
+## I once made it too easy to pass
+
+Early on, the check refused diagnoses that had perfect evidence. I looked at 17 of its decisions. Where it should have given a reason, it had only repeated the decision.
+
+So I made it go through each line first, then give a reason, and only then decide. Next I tried a softer rule: accept the diagnosis if one line supports it and nothing speaks against it. More right answers got through, and so did 2 wrong ones out of 32. Before that, there had been none in 16.
+
+The rule I kept asks for a second look. It accepts only if the answer is the same again and there’s still nothing against it.
+
+Making a check less strict always helps the number you’re looking at. So look at the other number too.
+
+## What I take from this
+
+- Count the wrong answers people actually receive, not just how often the tool is right.
+- Let the tool say “I don’t know”, and count that as a good answer when it is one.
+- Test on examples you didn’t write. Mine would have led me to the wrong choice.
+
+## What still isn’t good enough
+
+On the outside logs, about a third of the answers JobDx gave were still wrong, even with the check. Simple keyword rules made no mistakes on those same logs, though they find less when a log doesn’t name its cause.
+
+The [JobDx page](/work/jobdx/) shows a full run, with the check at the end.

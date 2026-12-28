@@ -1,0 +1,7 @@
+---
+import d from '@data/post-time.json';
+const names = ['every 3 to 10 seconds', 'every 1 to 3 seconds', '1 to 2 times a second', '2 to 5 times a second'];
+const rows = names.map((n, i) => [n, (d.kept[i][2] * 100).toFixed(0)]);
+---
+<table class="win"><thead><tr><th scope="col">Swings that repeat</th><th scope="col">How much the average keeps</th></tr></thead>
+<tbody>{rows.map(([n, v]) => <tr><th scope="row">{n}</th><td class="jb"><span>{v}%</span><i style={`--w:${v}%`}></i></td></tr>)}</tbody></table>

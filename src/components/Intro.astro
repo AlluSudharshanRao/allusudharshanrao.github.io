@@ -1,0 +1,32 @@
+---
+/** The top of a page: its headline with one of the 3D objects beside it, or above it on phones.
+    The object puts itself together once when the page opens, then the finished picture stays. The pictures and timings come from art/pieces.py. */
+import objects from '@data/objects.json';
+import type { Plate } from '@/lib/plates';
+interface Props { plate: Plate }
+const { end, pictures } = objects[Astro.props.plate];
+---
+<div class="intro">
+  <div><slot /></div>
+  <div class="obj go" aria-hidden="true" style={`--end:${end}s`}>
+    {pictures.map(({ file, at: [left, top, width], sizes, height, move, start, takes }) => (
+      <img class={move} src={`/objects/${file}-800.webp`} srcset={[800, 1200, 1600].map((w, i) => `/objects/${file}-${w}.webp ${sizes[i]}w`).join(', ')}
+        sizes={`(max-width: 44rem) calc(${width / 100} * min(90vw, 24.7rem)), calc(${width / 100} * min(45.3vw, 46.8rem))`} width={sizes[2]} height={height} alt=""
+        style={`left:${left}%;top:${top}%;width:${width}%;--s:${start}s;--l:${takes}s`} />
+    ))}
+  </div>
+  <script is:inline>
+    // Wait until the pictures are here and drawn once, almost invisibly, and the screen has run smoothly for a moment. Then play. Pointing at the object or tapping it plays it again.
+    (() => {
+      const o = document.currentScript.previousElementSibling, c = o.classList, takes = parseFloat(o.style.getPropertyValue('--end')) * 1e3 + 500;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let busy = Infinity;
+      const play = () => { busy = performance.now() + takes; }, begin = () => { if (c.contains('wait')) { c.remove('wait'); play(); } };
+      const again = () => { if (performance.now() > busy) { c.remove('go'); void o.offsetWidth; c.add('go'); play(); } };
+      let last = 0, since = 0;
+      const calm = (now) => { if (now - last > 40) since = now; last = now; if (now - since > 200) begin(); else requestAnimationFrame(calm); };
+      c.add('wait'); Promise.all([...o.children].map((i) => i.decode().catch(() => {}))).then(() => requestAnimationFrame(calm)); setTimeout(begin, 3000);
+      o.addEventListener('pointerenter', again); o.addEventListener('click', again);
+    })();
+  </script>
+</div>

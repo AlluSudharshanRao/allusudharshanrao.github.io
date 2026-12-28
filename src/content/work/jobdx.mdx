@@ -1,0 +1,72 @@
+---
+name: "JobDx"
+title: "JobDx finds out why a GPU job failed, and shows the evidence."
+description: "A team of AI agents that works out why a GPU job failed and shows the evidence, with a verifier that can send the answer back."
+order: 2
+plate: "agents"
+sub: "AI agents for failed GPU jobs"
+say: "When a training or serving job crashes, a team of agents works out why and shows the log line that proves it."
+big: "89%"
+vs: "vs 74%"
+what: "Failures diagnosed correctly, next to HolmesGPT with the same model and tools, on 31 cases."
+drawing: "jobdx"
+caption: "One recorded run. The verifier wasn’t convinced, so the metrics agent looked again. This run is from an earlier version than the 89%."
+code: "https://github.com/AlluSudharshanRao/jobdx"
+next: "passage-search"
+nextName: "Passage search"
+nextButton: "See Passage search"
+---
+
+import JobdxResults from '@/components/charts/JobdxResults.astro';
+import JobdxRun from '@/components/charts/JobdxRun.astro';
+
+<Intro>
+
+When a training job dies, the last error is often only a symptom. Someone has to read the logs, the metrics and the settings together to find the real cause.
+
+I designed and built JobDx to do that reading: a team of AI agents, and a verifier that can send their answer back.
+
+<Fragment slot="result">
+<Result big="89%" vs="vs 74%">Failures diagnosed correctly, next to HolmesGPT with the same model and tools, on 31 cases.</Result>
+<Links code="https://github.com/AlluSudharshanRao/jobdx" />
+</Fragment>
+</Intro>
+
+## Watch it work on a real run
+
+<Lead>Step through what the agents did. The quotes are their own words.</Lead>
+
+<JobdxRun />
+
+<Note>Recorded from version 2, running Qwen2.5-14B. The 89% comes from version 3. The failed job is a test case I wrote.</Note>
+
+<h2 id="how">How it works</h2>
+
+<Lead>The agents can only look. Acting on a job is a separate program, behind a person’s approval.</Lead>
+
+<Architecture id="jobdx" first={7} />
+
+## Why I kept the verifier
+
+<Lead>Without it, JobDx gets more answers right, but it also passes on more wrong ones: 4 instead of 1 in this test, and 36 instead of 19 on 150 logs from outside. I chose fewer wrong answers.</Lead>
+
+<JobdxResults />
+
+<Note>With only 31 cases, the 15-point lead over HolmesGPT is uncertain. The 95% range runs from 1 to 30 points.</Note>
+
+## Three choices that mattered
+
+<Columns>
+<Point title="Agents can’t make up evidence">An agent only gives a line number. My code then copies that line from the source, so a quote is always real.</Point>
+<Point title="“Unknown” is a good answer">If the agents don’t know, the case goes straight to a person instead of ending in a guess.</Point>
+<Point title="It can look, but not touch">All 18 tools are read-only. Any fix is only a suggestion until a person approves it.</Point>
+</Columns>
+
+## Where it falls short
+
+<Columns two>
+<Point title="Simple keyword rules beat it here">They got 93.5% on the same 31 cases. I wrote 26 of the cases and the rules too, so this test suits keywords. On 11 harder cases, JobDx was slightly ahead, with 69.7% to their 63.6%.</Point>
+<Point title="It’s not careful enough on new logs">On 150 logs from outside, it passed on a wrong answer 12.7% of the time. That’s down from 24.0% without the verifier, but keyword rules made no mistakes there.</Point>
+<Point title="It takes longer">A typical diagnosis takes 56 seconds. HolmesGPT takes 10.</Point>
+<Point title="It hasn’t run on a live cluster">I tested one model family on one type of GPU. Next, it needs a real cluster, and more cases where no log line names the cause.</Point>
+</Columns>

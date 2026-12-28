@@ -1,0 +1,6 @@
+---
+import d from '@data/post-openg2g.json';
+const rows = [['16-bit', d.precision.BF16], ['8-bit', d.precision.FP8]] as const;
+---
+<table class="win broad"><thead><tr><th scope="col">Version</th><th scope="col">Power it can move</th><th scope="col">Voltage problem, before and after</th></tr></thead>
+<tbody>{rows.map(([n, p]) => <tr><th scope="row">{n}</th><td class="n">{p.range_mw.toFixed(2)} MW</td><td class="n">{p.before} &rarr; {p.after}</td></tr>)}</tbody></table>

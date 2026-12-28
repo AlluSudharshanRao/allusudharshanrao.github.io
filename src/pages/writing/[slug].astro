@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content';
+import Page from '@/layouts/Page.astro';
+import End from '@/components/End.astro';
+import Intro from '@/components/Intro.astro';
+import { forPosts } from '@/components/prose';
+import { month } from '@/lib/date';
+import { site } from '@/lib/site';
+// The page's own styles come last, so they win over the shared ones.
+import '@/styles/post.css';
+export async function getStaticPaths() {
+  return (await getCollection('writing')).map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props, { Content } = await render(p), d = p.data;
+const words = p.body!.replace(/^import .*$/gm, '').replace(/<[^>]+>/g, ' ').split(/\s+/).length;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const jsonLd = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, description: d.description, datePublished: d.date.toISOString().slice(0, 10), url, mainEntityOfPage: url, author: { '@type': 'Person', name: site.name, url: new URL('/', Astro.site).href } };
+---
+<Page title={`${d.title}, by ${site.name}`} description={d.description} image={`writing-${p.id}`} type="article" jsonLd={jsonLd}>
+  <article class="post">
+    <Intro plate={d.plate}>
+      <p class="crumb"><a href="/writing/">Writing</a> / {d.topic}</p>
+      <h1>{d.title}</h1>
+      <p class="meta"><time datetime={d.date.toISOString().slice(0, 10)}>{month(d.date)}</time> &middot; {Math.max(2, Math.round(words / 210))} minute read</p>
+    </Intro>
+    <Content components={forPosts} />
+  </article>
+  <End title={d.ask} main={['Email me', `mailto:${site.email}`]} other={['All writing', '/writing/']} />
+</Page>

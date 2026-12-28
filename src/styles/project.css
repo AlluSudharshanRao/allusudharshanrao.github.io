@@ -1,0 +1,91 @@
+/* Project pages. Later sections build on earlier ones, so keep the order. */
+
+/* Shared, and JobDx */
+.crumb{margin-top:clamp(1.5rem,5.4vh,4rem);color:var(--muted)}h1{margin-top:.6rem;max-width:17em}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem clamp(2.5rem,6.3vw,7rem);align-items:end}
+.top .say,.lead{font-size:clamp(1.125rem,1.26vw,1.25rem);line-height:1.55;margin:0;max-width:36rem}.top p+p{margin-top:1rem}.top .res{margin-top:0}
+.lead{margin-bottom:2rem}
+.run{border:1px solid color-mix(in srgb,var(--edge) 60%,transparent);border-radius:20px;padding:clamp(1.25rem,2.7vw,2.75rem);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.5rem clamp(1.5rem,3.6vw,4rem);align-items:center}
+.steps{list-style:none;padding:0;display:grid}.steps h3{font-weight:500;font-size:clamp(1.5rem,1.98vw,2rem);letter-spacing:-.03em;line-height:1.1;margin-bottom:.7rem}
+.steps li>*+*{margin-top:.8rem}.js .steps li{grid-area:1/1;visibility:hidden;opacity:0}.js .steps li.now{visibility:visible;opacity:1;transition:opacity .35s}
+html:not(.js) .steps li+li{margin-top:2.5rem}html:not(.js) .bar2{display:none}
+pre{background:color-mix(in srgb,var(--edge) 16%,transparent);border-radius:8px;padding:.75rem .9rem;white-space:pre-wrap;overflow-wrap:anywhere;font:400 .9375rem/1.5 "Plex Mono",ui-monospace,monospace}pre code{font:inherit}
+.q{font:500 1.1875rem/1.4 "Space Grotesk","Grotesk Fallback",sans-serif}dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1rem}dt{color:var(--muted)}dd{margin:0}
+.bar2{grid-column:1/-1;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}.bar2 .count{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}.bar2 button[disabled]{opacity:.4;cursor:default}
+.bar2 .next{background:var(--text);color:var(--bg);border-color:var(--text);min-width:6rem}
+.map{max-width:none}.map text{font-size:15px;fill:var(--muted)}.e{fill:none;stroke:var(--edge);stroke-width:1.5;opacity:.55}.n{fill:var(--edge)}.ring2{fill:var(--bg);stroke:var(--edge);stroke-width:2.5}.head{fill:var(--edge);opacity:.55}
+.map .on.e{stroke:var(--mid);stroke-width:3.5;opacity:1}.map .on .n{fill:var(--mid)}.map .on .ring2{fill:var(--bg);stroke:var(--mid);stroke-width:4}.map .on text{fill:var(--text);font-weight:600}.map .on.head{fill:var(--mid);opacity:1}
+@media (prefers-reduced-motion:no-preference){.map .on.e{stroke-dasharray:1;animation:go .7s cubic-bezier(.4,0,.2,1)}@keyframes go{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}}
+.mem{max-width:26rem}.lim{stroke:var(--text);stroke-width:1.5;stroke-dasharray:6 4}
+.note{color:var(--muted);font-size:.9375rem;margin-top:1rem;max-width:44rem}
+table{width:100%;border-collapse:collapse;max-width:66rem}th,td{text-align:left;padding:.85rem 1.5rem .85rem 0;vertical-align:middle;font-weight:400;border-top:1px solid color-mix(in srgb,var(--edge) 35%,transparent)}thead th{border:0;color:var(--muted);padding-bottom:.6rem}
+td{width:34%}td span{display:inline-block;min-width:4rem;font-variant-numeric:tabular-nums}td i{display:inline-block;vertical-align:middle;height:12px;border-radius:0 4px 4px 0;background:var(--edge);width:calc(var(--w)*.72)}.me th,.me td span{font-weight:600}.me td i{background:var(--mid)}
+.cols{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem clamp(1.5rem,3.15vw,3.5rem)}.cols h3{font-weight:500;font-size:1.375rem;letter-spacing:-.02em;line-height:1.2;margin-bottom:.6rem}
+.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:70rem}
+@media (max-width:60rem){.top,.run{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:44rem){.map text{font-size:20px}.run{padding:1rem}.bar2{order:1}.bar2 .count{order:-1;width:100%;margin:0}.bar2 button{flex:1}.steps{order:2}.js .steps li:not(.now){display:none}th,td{padding-right:.75rem}thead th{font-size:.9375rem}td{width:31%}td i{display:block;margin-top:.35rem;width:var(--w);max-width:100%}}
+
+/* Passage search */
+.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.flow li{position:relative;padding:2.25rem 2rem 0 0}.flow li::before{content:"";position:absolute;top:3px;left:0;width:14px;height:14px;border-radius:50%;background:var(--mid);z-index:1}.flow li::after{content:"";position:absolute;top:8.5px;left:0;width:100%;height:3px;background:var(--mid)}.flow li:last-child::after{display:none}.flow .out::before{background:var(--bg);box-shadow:inset 0 0 0 3px var(--text)}.flow h3{font-weight:500;font-size:1.375rem;letter-spacing:-.02em;margin-bottom:.5rem}.flow b{font-weight:600}
+.pair{display:flex;flex-wrap:wrap;gap:1.5rem 3.5rem}.pair .res strong{font-size:clamp(2.75rem,4.14vw,4.25rem)}.pair .what{max-width:15rem}
+.speed{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+canvas{display:block;width:100%}
+.stat{margin:0;display:grid;gap:1.25rem;grid-template-columns:none}.stat div{display:flex;flex-direction:column-reverse}.stat dd{font:500 clamp(1.75rem,2.34vw,2.5rem)/1.1 "Space Grotesk","Grotesk Fallback",sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.stat dt{margin-top:.2rem}
+.pick{grid-column:1/-1}.pick label{display:block;font-weight:600;margin-bottom:.75rem}.pick input{width:100%;margin:0;height:2.25rem;accent-color:var(--mid);cursor:pointer}
+.ticks{display:grid;grid-template-columns:1fr 2fr 2fr 1fr;color:var(--muted);font-size:.9375rem}.ticks span{text-align:center}.ticks span:first-child{text-align:left}.ticks span:last-child{text-align:right}.ticks .on{color:var(--text);font-weight:600}
+html:not(.js) .speed{display:none}
+details{margin-top:1.25rem}summary{cursor:pointer;padding:.5rem 0;width:max-content;max-width:100%}.nums{max-width:60rem}.nums td{width:auto;font-variant-numeric:tabular-nums}.scroll{overflow-x:auto}
+.ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;max-width:66rem;margin:0 0 1rem}.ex .ask{grid-column:1/-1}.ex>div{border:1px solid color-mix(in srgb,var(--edge) 60%,transparent);border-radius:14px;padding:1.25rem 1.4rem}.ex b{display:block;font-weight:600;margin-bottom:.5rem}.ex .bad{border-color:var(--mid);border-width:2px}
+.one{margin-top:2rem}.one td{width:58%}.one td i{width:calc(var(--w)*.8)}small{display:block;color:var(--muted);font-size:.9375rem}
+@media (max-width:60rem){.speed{grid-template-columns:minmax(0,1fr)}.pick{order:-1}}
+.ticks span{white-space:nowrap}
+@media (max-width:44rem){.flow{grid-template-columns:minmax(0,1fr)}.flow li{padding:0 0 1.75rem 2.25rem}.flow li::before{top:6px}.flow li::after{top:8px;left:5.5px;width:3px;height:100%}.stat{grid-template-columns:1fr 1fr}.stat div:last-child{grid-column:1/-1}.stat dt{font-size:1rem}.ex{grid-template-columns:minmax(0,1fr)}.one td{width:50%}.one td i{width:var(--w)}.ticks{font-size:.875rem}.nums th,.nums td{min-width:6.5rem}}
+
+/* Multi-Tone */
+.gate{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;row-gap:1.1rem}.gate .map,.gate .presets,.gate .verdict{grid-column:1/-1}.rel{max-width:46rem!important;margin-inline:auto;width:100%}
+.presets{display:flex;flex-wrap:wrap;gap:.75rem}.presets [aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.s{display:grid;grid-template-columns:1fr auto;align-items:baseline}.s+.s{margin-top:.35rem}.s input{grid-column:1/-1;width:100%;margin:0;height:2.25rem;accent-color:var(--mid);cursor:pointer}.s output{font-variant-numeric:tabular-nums;font-weight:600}
+.tick{display:flex;gap:.7rem;align-items:center;min-height:2.75rem;margin-top:.6rem;cursor:pointer}.tick input{width:1.25rem;height:1.25rem;accent-color:var(--mid);margin:0}
+.rules{list-style:none;padding:0}.rules li{display:grid;grid-template-columns:auto 1fr auto;gap:.9rem;align-items:center;padding:.75rem 0;border-top:1px solid color-mix(in srgb,var(--edge) 35%,transparent)}.rules li:first-child{border:0}
+.rules i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--edge)}.rules .ok i{background:var(--mid);box-shadow:none}.rules .no i{border-radius:2px;background:var(--text);box-shadow:none}.rules em{font-style:normal;color:var(--muted)}.rules .no em{color:var(--text);font-weight:600}
+.verdict{font:500 clamp(1.25rem,1.71vw,1.625rem)/1.35 "Space Grotesk","Grotesk Fallback",sans-serif;letter-spacing:-.02em;min-height:1.35em}
+html:not(.js) .gate .presets,html:not(.js) .gate .ctl,html:not(.js) .verdict{display:none}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem clamp(2.5rem,6.3vw,7rem);align-items:center}.side p+p{margin-top:1rem}.side .lead{margin:0}
+.scale{max-width:32rem;width:100%}.cols+.note{margin-top:2rem}.scale text{font:400 16px "Plex Sans",sans-serif;fill:var(--muted)}.scale .num{fill:var(--text);font:500 22px "Space Grotesk","Grotesk Fallback",sans-serif}
+.loop{grid-template-columns:repeat(4,minmax(0,1fr))}main>ul:not([class]){padding-left:1.2rem;max-width:44rem}main>ul:not([class]) li{padding:.3rem 0}
+@media (max-width:60rem){.gate,.side{grid-template-columns:minmax(0,1fr)}.presets{order:-3}.gate .map{order:-2}.verdict{order:-1;min-height:2.7em}}
+@media (max-width:44rem){.rel text{font-size:21px}.loop{grid-template-columns:minmax(0,1fr)}.scale text{font-size:19px}.scale .num{font-size:25px}}
+
+/* Simulator */
+.lab{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}.lab>div{min-width:0}
+.lab h3{font-weight:500;font-size:clamp(1.375rem,1.8vw,1.75rem);letter-spacing:-.03em;line-height:1.15}.lab .got{margin:.4rem 0 1rem;color:var(--muted);min-height:3.1em}
+.plot{position:relative;touch-action:pan-y}.plot svg,.whole svg{display:block;width:100%;max-width:none;overflow:visible}.whole{margin-top:.6rem}.whole .m{fill:none;stroke:var(--mid);stroke-width:1.25}.whole rect{fill:color-mix(in srgb,var(--edge) 26%,transparent);stroke:var(--text);stroke-width:1}.plot text{font:400 14px "Plex Sans",sans-serif;fill:var(--muted)}
+.plot .g{stroke:var(--edge);stroke-width:1;opacity:.3}.plot .m,.plot .p{fill:none;stroke-linejoin:round}.plot .m{stroke:var(--mid);stroke-width:2.5}.plot .p{stroke:var(--text);stroke-width:1.25}.plot .x{stroke:var(--text);stroke-width:1;stroke-dasharray:3 3}
+.key{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;margin:.5rem 0 0;font-variant-numeric:tabular-nums}.key b{font-weight:600}.key i{display:inline-block;width:20px;height:0;border-top:3px solid var(--mid);vertical-align:middle;margin-right:.5rem}.key .kp i{border-top:1.5px solid var(--text)}
+.scrub{margin-top:.5rem}.scrub label{display:block;color:var(--muted);font-size:.9375rem}.scrub input{width:100%;margin:0;height:2.25rem;accent-color:var(--mid);cursor:pointer}
+.turn{display:flex;gap:.75rem;margin-top:.4rem}
+.grid{font-variant-numeric:tabular-nums}.grid th,.grid td{padding:.15rem 0;border-top:1px solid color-mix(in srgb,var(--edge) 25%,transparent);width:auto}.grid thead th{border:0;text-align:center;font-size:.9375rem;padding-bottom:.4rem}.grid thead th:first-child{text-align:left}.grid tbody th{font-size:.9375rem;padding-right:.5rem;line-height:1.25}.grid td{text-align:center}
+.grid button{border:0;min-height:2.25rem;width:100%;padding:0 .3rem;font-size:.9375rem;border-radius:8px;white-space:nowrap;background:none}.grid button:hover{background:color-mix(in srgb,var(--edge) 22%,transparent)}.grid button[aria-pressed=true]{background:var(--text);color:var(--bg)}
+.grid td i,.marks i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mid);margin:0 .4rem 0 0;vertical-align:middle}.grid .miss i,.marks .miss i{border-radius:0;background:none;box-shadow:inset 0 0 0 2px currentColor}.grid .none{color:var(--muted)}
+.marks{display:flex;flex-wrap:wrap;gap:.3rem 1.5rem;margin:.9rem 0 0;color:var(--muted);font-size:.9375rem}
+html:not(.js) .lab>div:first-child{display:none}
+.plot{min-height:190px}.whole{min-height:52px}
+.size td i{background:var(--edge)}.size .mine{background:var(--mid)}
+.lab{padding-block:clamp(1.25rem,2vw,2.25rem)}
+/* With no room for two columns, the list of tests moves out of the box, so the box fits on one screen. */
+@media (max-width:60rem){.lab{grid-template-columns:minmax(0,1fr);border:0;padding:0}.lab>div:first-child{border:1px solid color-mix(in srgb,var(--edge) 60%,transparent);border-radius:20px;padding:1.25rem}}
+@media (max-width:44rem){.turn button{flex:1}.grid,.grid tbody,.grid thead{display:block}.grid tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.grid th[scope=row]{grid-column:1/-1}.grid thead th:first-child{position:absolute;clip-path:inset(50%)}.grid tbody th{padding-top:.5rem}.grid td{border:0}.grid button{min-height:2.75rem}.plot text{font-size:13px}.size td i{width:var(--w)}}
+
+.lead.spaced{margin-top:2rem}
+/* Small laptops: more room for the names, so they stay on one line. */
+@media (min-width:60.01rem) and (max-width:75rem){.lab{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:1.5rem}.grid tbody th,.grid button{font-size:.875rem}.grid button{min-height:2rem;padding:0 .1rem}.grid td i{margin-right:.25rem}}
+/* Phones: the boxes you can try fit on one screen. */
+@media (max-width:44rem){
+.lab>div:first-child{padding:1rem}.lab .got{margin:.25rem 0 .6rem;line-height:1.4;min-height:2.8em}.lab .whole{margin-top:.6rem}.lab .key,.lab .scrub,.lab .turn{margin-top:.4rem}
+.gate{row-gap:.8rem}.presets{flex-wrap:nowrap;gap:.5rem}.presets button{flex:1 1 0;min-width:0;padding:.35rem .25rem;font-size:.9rem;line-height:1.2;border-radius:14px}
+.gate .ctl .note{margin:0 0 .2rem!important}.s{grid-template-columns:4.5rem 1fr auto;gap:.75rem;align-items:center}.s+.s{margin-top:0}.s input{grid-area:1/2}.s output{grid-area:1/3}
+.tick{margin-top:0}.rules li{padding:.4rem 0;gap:.6rem;font-size:1rem;line-height:1.3}.gate .verdict{font-size:1.1875rem;line-height:1.3;min-height:2.6em}
+.lab .key{gap:.3rem .9rem;font-size:.9375rem}.lab .key i{margin-right:.35rem;width:14px}.lab .got{font-size:1rem;line-height:1.35}
+.run:has(.bar2){gap:.8rem}.run .map{margin-bottom:-.8rem}.bar2{gap:.5rem}.bar2 .count{order:0;width:auto;margin-left:auto;font-size:.9375rem}.bar2 button{flex:none;padding:.3rem .7rem}.bar2 .next{min-width:0}
+.steps h3{font-size:1.3125rem;margin-bottom:.4rem}.steps li>*+*{margin-top:.55rem}.steps p{line-height:1.4}.steps .q{font-size:1.0625rem;line-height:1.3}.steps dl{font-size:.9375rem;line-height:1.35;gap:.35rem .75rem}.steps pre{padding:.5rem .7rem;font-size:.875rem;line-height:1.4}
+.speed{gap:1rem}.speed .note{margin-top:.6rem;line-height:1.35}.speed .stat{gap:.7rem 1rem}.speed .stat dt{line-height:1.3;margin-top:.1rem}.speed .pick label{margin-bottom:.2rem}}

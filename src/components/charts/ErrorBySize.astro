@@ -1,0 +1,6 @@
+---
+import d from '@data/error-by-size.json';
+const top = Math.max(...d.rows.map((r) => r.other)), w = (v: number) => `--w:${(v / top * 90).toFixed(1)}%`;
+---
+<table class="size"><thead><tr><th scope="col">Typical error above idle</th><th scope="col">My simulator</th><th scope="col">Best existing method</th></tr></thead>
+<tbody>{d.rows.map((r) => <tr><th scope="row">{r.name}</th><td><span>{r.mine.toFixed(1)}%</span><i class="mine" style={w(r.mine)}></i></td><td><span>{r.other.toFixed(1)}%</span><i style={w(r.other)}></i></td></tr>)}</tbody></table>

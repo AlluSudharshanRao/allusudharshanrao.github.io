@@ -1,0 +1,36 @@
+---
+/** One recorded JobDx run, step by step. Without JavaScript every step is listed. Data: data/jobdx-run.json */
+import Drawing from '../Drawing.astro';
+import run from '@data/jobdx-run.json';
+---
+<section class="run" aria-label="Recorded JobDx run">
+  <Drawing name="jobdx-run" />
+  <ol class="steps" aria-live="polite">
+    {run.steps.map((s, i) => <li data-step={i + 1} class:list={{ now: i === 0 }}><h3>{s.title}</h3><p>{s.text}</p>
+      {s.parts.map(([kind, v]: any) => kind === 'code' ? <pre><code>{v}</code></pre> : kind === 'quote' ? <p class="q">{v}</p> : kind === 'text' ? <p>{v}</p>
+        : kind === 'drawing' ? <Drawing name={v} /> : <dl>{v.map(([who, q]: string[]) => <><dt>{who}</dt><dd>{q}</dd></>)}</dl>)}</li>)}
+  </ol>
+  <div class="bar2"><button type="button" data-back>Back</button><button type="button" class="next" data-next>Next</button><button type="button" data-play>Play</button><span class="count"></span></div>
+</section>
+<script>
+  // @ts-nocheck
+  const $ = s => document.querySelector(s), items = [...document.querySelectorAll('.steps li')], N = items.length;
+  let step = 1, timer = null;
+  function show(n) {
+    step = Math.max(1, Math.min(N, n));
+    items.forEach((li, i) => li.classList.toggle('now', i + 1 === step));
+    document.querySelectorAll('[data-on]').forEach(g => g.classList.toggle('on', g.dataset.on.split(' ').includes(String(step))));
+    $('.count').textContent = `Step ${step} of ${N}`;
+    $('[data-back]').disabled = step === 1; $('[data-next]').textContent = step === N ? 'Restart' : 'Next';
+  }
+  function stop() { clearInterval(timer); timer = null; $('[data-play]').textContent = 'Play'; }
+  $('[data-next]').onclick = () => { stop(); show(step === N ? 1 : step + 1); };
+  $('[data-back]').onclick = () => { stop(); show(step - 1); };
+  $('[data-play]').onclick = () => {
+    if (timer) return stop();
+    if (step === N) show(1);
+    $('[data-play]').textContent = 'Pause';
+    timer = setInterval(() => { show(step + 1); if (step === N) stop(); }, 6000);
+  };
+  show(1);
+</script>

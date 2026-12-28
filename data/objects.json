@@ -1,0 +1,1844 @@
+{
+ "gpu": {
+  "end": 3.5,
+  "pictures": [
+   {
+    "file": "plate",
+    "at": [
+     0.0,
+     0.0,
+     100.0
+    ],
+    "sizes": [
+     800,
+     1200,
+     1600
+    ],
+    "height": 800,
+    "move": "base",
+    "start": 0,
+    "takes": 0
+   },
+   {
+    "file": "gpu-s1-new",
+    "at": [
+     6.25,
+     24.5,
+     87.75
+    ],
+    "sizes": [
+     702,
+     1053,
+     1404
+    ],
+    "height": 556,
+    "move": "fade",
+    "start": 0.4,
+    "takes": 0.2
+   },
+   {
+    "file": "gpu-p1",
+    "at": [
+     8.25,
+     25.5,
+     83.5
+    ],
+    "sizes": [
+     668,
+     1002,
+     1336
+    ],
+    "height": 492,
+    "move": "drop",
+    "start": 0.1,
+    "takes": 0.6
+   },
+   {
+    "file": "gpu-s2-new",
+    "at": [
+     12.25,
+     25.0,
+     62.5
+    ],
+    "sizes": [
+     500,
+     750,
+     1000
+    ],
+    "height": 344,
+    "move": "fade",
+    "start": 0.88,
+    "takes": 0.2
+   },
+   {
+    "file": "gpu-p2",
+    "at": [
+     18.25,
+     25.0,
+     28.75
+    ],
+    "sizes": [
+     230,
+     345,
+     460
+    ],
+    "height": 224,
+    "move": "drop",
+    "start": 0.6,
+    "takes": 0.55
+   },
+   {
+    "file": "gpu-s3-new",
+    "at": [
+     18.75,
+     25.5,
+     62.0
+    ],
+    "sizes": [
+     496,
+     744,
+     992
+    ],
+    "height": 468,
+    "move": "fade",
+    "start": 1.3,
+    "takes": 0.2
+   },
+   {
+    "file": "gpu-p3",
+    "at": [
+     25.25,
+     32.5,
+     50.75
+    ],
+    "sizes": [
+     406,
+     609,
+     812
+    ],
+    "height": 320,
+    "move": "drop",
+    "start": 1.0,
+    "takes": 0.6
+   },
+   {
+    "file": "gpu-s4-new",
+    "at": [
+     9.75,
+     24.5,
+     78.5
+    ],
+    "sizes": [
+     628,
+     942,
+     1256
+    ],
+    "height": 556,
+    "move": "fade",
+    "start": 2.2,
+    "takes": 0.5
+   },
+   {
+    "file": "gpu-p4",
+    "at": [
+     27.75,
+     24.5,
+     46.0
+    ],
+    "sizes": [
+     368,
+     552,
+     736
+    ],
+    "height": 352,
+    "move": "wipe",
+    "start": 1.6,
+    "takes": 1.0
+   },
+   {
+    "file": "gpu-s5-new",
+    "at": [
+     42.75,
+     28.5,
+     47.25
+    ],
+    "sizes": [
+     378,
+     567,
+     756
+    ],
+    "height": 496,
+    "move": "fade",
+    "start": 2.88,
+    "takes": 0.2
+   },
+   {
+    "file": "gpu-p5",
+    "at": [
+     54.0,
+     50.0,
+     30.5
+    ],
+    "sizes": [
+     244,
+     366,
+     488
+    ],
+    "height": 228,
+    "move": "drop",
+    "start": 2.6,
+    "takes": 0.55
+   },
+   {
+    "file": "gpu-full",
+    "at": [
+     0.0,
+     0.0,
+     100.0
+    ],
+    "sizes": [
+     800,
+     1200,
+     1600
+    ],
+    "height": 800,
+    "move": "still",
+    "start": 3.5,
+    "takes": 0.45
+   }
+  ]
+ },
+ "llm-serving": {
+  "end": 3.6,
+  "pictures": [
+   {
+    "file": "plate",
+    "at": [
+     0.0,
+     0.0,
+     100.0
+    ],
+    "sizes": [
+     800,
+     1200,
+     1600
+    ],
+    "height": 800,
+    "move": "base",
+    "start": 0,
+    "takes": 0
+   },
+   {
+    "file": "llm-serving-s1-new",
+    "at": [
+     6.75,
+     16.5,
+     80.5
+    ],
+    "sizes": [
+     644,
+     966,
+     1288
+    ],
+    "height": 616,
+    "move": "fade",
+    "start": 0.43,
+    "takes": 0.2
+   },
+   {
+    "file": "llm-serving-p1",
+    "at": [
+     10.5,
+     16.5,
+     66.5
+    ],
+    "sizes": [
+     532,
+     798,
+     1064
+    ],
+    "height": 496,
+    "move": "drop",
+    "start": 0.1,
+    "takes": 0.65
+   },
+   {
+    "file": "llm-serving-on-new",
+    "at": [
+     10.5,
+     44.0,
+     32.0
+    ],
+    "sizes": [
+     256,
+     384,
+     512
+    ],
+    "height": 348,
+    "move": "power",
+    "start": 0.95,
+    "takes": 0.55
+   },
+   {
+    "file": "llm-serving-s2-new",
+    "at": [
+     15.75,
+     26.5,
+     81.5
+    ],
+    "sizes": [
+     652,
+     978,
+     1304
+    ],
+    "height": 528,
+    "move": "fade",
+    "start": 1.65,
+    "takes": 0.25
+   },
+   {
+    "file": "llm-serving-p2",
+    "at": [
+     70.25,
+     26.5,
+     14.75
+    ],
+    "sizes": [
+     118,
+     177,
+     236
+    ],
+    "height": 316,
+    "move": "pop",
+    "start": 1.5,
+    "takes": 0.45
+   },
+   {
+    "file": "llm-serving-s3-new",
+    "at": [
+     26.5,
+     36.5,
+     56.5
+    ],
+    "sizes": [
+     452,
+     678,
+     904
+    ],
+    "height": 464,
+    "move": "fade",
+    "start": 2.0,
+    "takes": 0.25
+   },
+   {
+    "file": "llm-serving-p3",
+    "at": [
+     48.5,
+     44.5,
+     13.5
+    ],
+    "sizes": [
+     108,
+     162,
+     216
+    ],
+    "height": 292,
+    "move": "pop",
+    "start": 1.85,
+    "takes": 0.45
+   },
+   {
+    "file": "llm-serving-full-new",
+    "at": [
+     15.0,
+     18.5,
+     63.0
+    ],
+    "sizes": [
+     504,
+     756,
+     1008
+    ],
+    "height": 332,
+    "move": "wipe",
+    "start": 2.45,
+    "takes": 1.0
+   },
+   {
+    "file": "llm-serving-full",
+    "at": [
+     0.0,
+     0.0,
+     100.0
+    ],
+    "sizes": [
+     800,
+     1200,
+     1600
+    ],
+    "height": 800,
+    "move": "still",
+    "start": 3.6,
+    "takes": 0.45
+   }
+  ]
+ },
+ "search": {
+  "end": 3.2,
+  "pictures": [
+   {
+    "file": "plate",
+    "at": [
+     0.0,
+     0.0,
+     100.0
+    ],
+    "sizes": [
+     800,
+     1200,
+     1600
+    ],
+    "height": 800,
+    "move": "base",
+    "start": 0,
+    "takes": 0
+   },
+   {
+    "file": "search-s9-new",
+    "at": [
+     4.25,
+     24.5,
+     91.0
+    ],
+    "sizes": [
+     728,
+     1092,
+     1456
+    ],
+    "height": 552,
+    "move": "fade",
+    "start": 1.0,
+    "takes": 0.3
+   },
+   {
+    "file": "search-p1",
+    "at": [
+     36.0,
+     26.0,
+     27.25
+    ],
+    "sizes": [
+     218,
+     327,
+     436
+    ],
+    "height": 160,
+    "move": "deal",
+    "start": 0.1,
+    "takes": 0.45
+   },
+   {
+    "file": "search-p2",
+    "at": [
+     51.5,
+     36.0,
+     27.0
+    ],
+    "sizes": [
+     216,
+     324,
+     432
+    ],
+    "height": 172,
+    "move": "deal",
+    "start": 0.19,
+    "takes": 0.45
+   },
+   {
+    "file": "search-p3",
+    "at": [
+     66.25,
+     46.0,
+     27.5
+    ],
+    "sizes": [
+     220,
+     330,
+     440
+    ],
+    "height": 180,
+    "move": "deal",
+    "start": 0.28,
+    "takes": 0.45
+   },
+   {
+    "file": "search-p4",
+    "at": [
+     21.0,
+     36.0,
+     27.5
+    ],
+    "sizes": [
+     220,
+     330,
+     440
+    ],
+    "height": 172,
+    "move": "deal",
+    "start": 0.37,
+    "takes": 0.45
+   },
+   {
+    "file": "search-p5",
+    "at": [
+     36.25,
+     47.0,
+     27.25
+    ],
+    "sizes": [
+     218,
+     327,
+     436
+    ],
+    "height": 172,
+    "move": "deal",
+    "start": 0.46,
+    "takes": 0.45
+   },
+   {
+    "file": "search-p6",
+    "at": [
+     51.5,
+     57.5,
+     27.0
+    ],
+    "sizes": [
+     216,
+     324,
+     432
+    ],
+    "height": 172,
+    "move": "deal",
+    "start": 0.55,
+    "takes": 0.45
+   },
+   {
+    "file": "search-p7",
+    "at": [
+     6.0,
+     45.5,
+     27.25
+    ],
+    "sizes": [
+     218,
+     327,
+     436
+    ],
+    "height": 180,
+    "move": "deal",
+    "start": 0.64,
+    "takes": 0.45
+   },
+   {
+    "file": "search-p8",
+    "at": [
+     21.0,
+     57.5,
+     27.25
+    ],
+    "sizes": [
+     218,
+     327,
+     436
+    ],
+    "height": 172,
+    "move": "deal",
+    "start": 0.73,
+    "takes": 0.45
+   },
+   {
+    "file": "search-p9",
+    "at": [
+     36.5,
+     67.0,
+     27.25
+    ],
+    "sizes": [
+     218,
+     327,
+     436
+    ],
+    "height": 184,
+    "move": "deal",
+    "start": 0.82,
+    "takes": 0.45
+   },
+   {
+    "file": "search-p10",
+    "at": [
+     37.0,
+     43.0,
+     33.75
+    ],
+    "sizes": [
+     270,
+     405,
+     540
+    ],
+    "height": 256,
+    "move": "scan",
+    "start": 1.3,
+    "takes": 1.6
+   },
+   {
+    "file": "search-full",
+    "at": [
+     0.0,
+     0.0,
+     100.0
+    ],
+    "sizes": [
+     800,
+     1200,
+     1600
+    ],
+    "height": 800,
+    "move": "still",
+    "start": 3.2,
+    "takes": 0.45
+   }
+  ]
+ },
+ "network": {
+  "end": 2.9,
+  "pictures": [
+   {
+    "file": "plate",
+    "at": [
+     0.0,
+     0.0,
+     100.0
+    ],
+    "sizes": [
+     800,
+     1200,
+     1600
+    ],
+    "height": 800,
+    "move": "base",
+    "start": 0,
+    "takes": 0
+   },
+   {
+    "file": "network-s1-new",
+    "at": [
+     6.75,
+     15.5,
+     89.75
+    ],
+    "sizes": [
+     718,
+     1077,
+     1436
+    ],
+    "height": 592,
+    "move": "fade",
+    "start": 0.4,
+    "takes": 0.2
+   },
+   {
+    "file": "network-p1",
+    "at": [
+     31.75,
+     15.5,
+     56.75
+    ],
+    "sizes": [
+     454,
+     681,
+     908
+    ],
+    "height": 432,
+    "move": "drop",
+    "start": 0.1,
+    "takes": 0.6
+   },
+   {
+    "file": "network-s2-new",
+    "at": [
+     29.0,
+     1.0,
+     68.25
+    ],
+    "sizes": [
+     546,
+     819,
+     1092
+    ],
+    "height": 744,
+    "move": "fade",
+    "start": 0.8,
+    "takes": 0.2
+   },
+   {
+    "file": "network-p2",
+    "at": [
+     31.75,
+     1.0,
+     56.75
+    ],
+    "sizes": [
+     454,
+     681,
+     908
+    ],
+    "height": 436,
+    "move": "drop",
+    "start": 0.5,
+    "takes": 0.6
+   },
+   {
+    "file": "network-s7-new",
+    "at": [
+     16.75,
+     13.0,
+     61.5
+    ],
+    "sizes": [
+     492,
+     738,
+     984
+    ],
+    "height": 648,
+    "move": "fade",
+    "start": 1.5,
+    "takes": 1.0
+   },
+   {
+    "file": "network-p3",
+    "at": [
+     25.0,
+     15.0,
+     16.25
+    ],
+    "sizes": [
+     130,
+     195,
+     260
+    ],
+    "height": 256,
+    "move": "plug",
+    "start": 1.15,
+    "takes": 0.5
+   },
+   {
+    "file": "network-p4",
+    "at": [
+     29.5,
+     21.0,
+     20.0
+    ],
+    "sizes": [
+     160,
+     240,
+     320
+    ],
+    "height": 260,
+    "move": "plug",
+    "start": 1.37,
+    "takes": 0.5
+   },
+   {
+    "file": "network-p5",
+    "at": [
+     39.0,
+     27.0,
+     16.0
+    ],
+    "sizes": [
+     128,
+     192,
+     256
+    ],
+    "height": 244,
+    "move": "plug",
+    "start": 1.59,
+    "takes": 0.5
+   },
+   {
+    "file": "network-p6",
+    "at": [
+     46.25,
+     32.5,
+     19.75
+    ],
+    "sizes": [
+     158,
+     237,
+     316
+    ],
+    "height": 228,
+    "move": "plug",
+    "start": 1.81,
+    "takes": 0.5
+   },
+   {
+    "file": "network-p7",
+    "at": [
+     58.0,
+     38.5,
+     13.25
+    ],
+    "sizes": [
+     106,
+     159,
+     212
+    ],
+    "height": 236,
+    "move": "plug",
+    "start": 2.03,
+    "takes": 0.5
+   },
+   {
+    "file": "network-full",
+    "at": [
+     0.0,
+     0.0,
+     100.0
+    ],
+    "sizes": [
+     800,
+     1200,
+     1600
+    ],
+    "height": 800,
+    "move": "still",
+    "start": 2.9,
+    "takes": 0.45
+   }
+  ]
+ },
+ "pages": {
+  "end": 3.5,
+  "pictures": [
+   {
+    "file": "plate",
+    "at": [
+     0.0,
+     0.0,
+     100.0
+    ],
+    "sizes": [
+     800,
+     1200,
+     1600
+    ],
+    "height": 800,
+    "move": "base",
+    "start": 0,
+    "takes": 0
+   },
+   {
+    "file": "pages-s1-new",
+    "at": [
+     6.75,
+     31.5,
+     76.0
+    ],
+    "sizes": [
+     608,
+     912,
+     1216
+    ],
+    "height": 488,
+    "move": "fade",
+    "start": 0.35,
+    "takes": 0.2
+   },
+   {
+    "file": "pages-p1",
+    "at": [
+     19.5,
+     33.5,
+     60.5
+    ],
+    "sizes": [
+     484,
+     726,
+     968
+    ],
+    "height": 368,
+    "move": "drop",
+    "start": 0.1,
+    "takes": 0.5
+   },
+   {
+    "file": "pages-s2-new",
+    "at": [
+     16.5,
+     27.5,
+     68.75
+    ],
+    "sizes": [
+     550,
+     825,
+     1100
+    ],
+    "height": 516,
+    "move": "fade",
+    "start": 0.57,
+    "takes": 0.2
+   },
+   {
+    "file": "pages-p2",
+    "at": [
+     20.5,
+     29.5,
+     59.75
+    ],
+    "sizes": [
+     478,
+     717,
+     956
+    ],
+    "height": 364,
+    "move": "drop",
+    "start": 0.32,
+    "takes": 0.5
+   },
+   {
+    "file": "pages-s3-new",
+    "at": [
+     19.0,
+     24.5,
+     67.5
+    ],
+    "sizes": [
+     540,
+     810,
+     1080
+    ],
+    "height": 548,
+    "move": "fade",
+    "start": 0.79,
+    "takes": 0.2
+   },
+   {
+    "file": "pages-p3",
+    "at": [
+     20.25,
+     25.0,
+     59.75
+    ],
+    "sizes": [
+     478,
+     717,
+     956
+    ],
+    "height": 372,
+    "move": "drop",
+    "start": 0.54,
+    "takes": 0.5
+   },
+   {
+    "file": "pages-s4-new",
+    "at": [
+     19.0,
+     24.0,
+     66.5
+    ],
+    "sizes": [
+     532,
+     798,
+     1064
+    ],
+    "height": 560,
+    "move": "fade",
+    "start": 1.01,
+    "takes": 0.2
+   },
+   {
+    "file": "pages-p4",
+    "at": [
+     20.25,
+     24.0,
+     58.0
+    ],
+    "sizes": [
+     464,
+     696,
+     928
+    ],
+    "height": 352,
+    "move": "drop",
+    "start": 0.76,
+    "takes": 0.5
+   },
+   {
+    "file": "pages-s5-new",
+    "at": [
+     19.5,
+     23.5,
+     69.5
+    ],
+    "sizes": [
+     556,
+     834,
+     1112
+    ],
+    "height": 548,
+    "move": "fade",
+    "start": 1.23,
+    "takes": 0.2
+   },
+   {
+    "file": "pages-p5",
+    "at": [
+     20.75,
+     23.5,
+     59.0
+    ],
+    "sizes": [
+     472,
+     708,
+     944
+    ],
+    "height": 344,
+    "move": "drop",
+    "start": 0.98,
+    "takes": 0.5
+   },
+   {
+    "file": "pages-ink-new",
+    "at": [
+     37.75,
+     24.5,
+     33.25
+    ],
+    "sizes": [
+     266,
+     399,
+     532
+    ],
+    "height": 232,
+    "move": "wipe",
+    "start": 1.65,
+    "takes": 1.0
+   },
+   {
+    "file": "pages-p6",
+    "at": [
+     27.75,
+     43.0,
+     29.0
+    ],
+    "sizes": [
+     232,
+     348,
+     464
+    ],
+    "height": 96,
+    "move": "drop",
+    "start": 2.75,
+    "takes": 0.55
+   },
+   {
+    "file": "pages-full",
+    "at": [
+     0.0,
+     0.0,
+     100.0
+    ],
+    "sizes": [
+     800,
+     1200,
+     1600
+    ],
+    "height": 800,
+    "move": "still",
+    "start": 3.5,
+    "takes": 0.45
+   }
+  ]
+ },
+ "agents": {
+  "end": 3.6,
+  "pictures": [
+   {
+    "file": "plate",
+    "at": [
+     0.0,
+     0.0,
+     100.0
+    ],
+    "sizes": [
+     800,
+     1200,
+     1600
+    ],
+    "height": 800,
+    "move": "base",
+    "start": 0,
+    "takes": 0
+   },
+   {
+    "file": "agents-plate1-new",
+    "at": [
+     37.25,
+     24.5,
+     27.75
+    ],
+    "sizes": [
+     222,
+     333,
+     444
+    ],
+    "height": 548,
+    "move": "fade",
+    "start": 0.32,
+    "takes": 0.22
+   },
+   {
+    "file": "agents-plate2-new",
+    "at": [
+     26.5,
+     27.0,
+     33.75
+    ],
+    "sizes": [
+     270,
+     405,
+     540
+    ],
+    "height": 488,
+    "move": "fade",
+    "start": 0.49,
+    "takes": 0.22
+   },
+   {
+    "file": "agents-plate3-new",
+    "at": [
+     15.75,
+     35.5,
+     36.0
+    ],
+    "sizes": [
+     288,
+     432,
+     576
+    ],
+    "height": 388,
+    "move": "fade",
+    "start": 0.66,
+    "takes": 0.22
+   },
+   {
+    "file": "agents-plate4-new",
+    "at": [
+     4.75,
+     43.5,
+     35.0
+    ],
+    "sizes": [
+     280,
+     420,
+     560
+    ],
+    "height": 276,
+    "move": "fade",
+    "start": 0.83,
+    "takes": 0.22
+   },
+   {
+    "file": "agents-plate5-new",
+    "at": [
+     17.0,
+     32.0,
+     75.75
+    ],
+    "sizes": [
+     606,
+     909,
+     1212
+    ],
+    "height": 468,
+    "move": "fade",
+    "start": 1.17,
+    "takes": 0.22
+   },
+   {
+    "file": "agents-plate6-new",
+    "at": [
+     17.0,
+     60.5,
+     53.75
+    ],
+    "sizes": [
+     430,
+     645,
+     860
+    ],
+    "height": 248,
+    "move": "fade",
+    "start": 1.62,
+    "takes": 0.22
+   },
+   {
+    "file": "agents-bot1",
+    "at": [
+     43.75,
+     2.0,
+     14.5
+    ],
+    "sizes": [
+     116,
+     174,
+     232
+    ],
+    "height": 276,
+    "move": "hop",
+    "start": 0.1,
+    "takes": 0.62
+   },
+   {
+    "file": "agents-bot2",
+    "at": [
+     32.5,
+     10.0,
+     14.5
+    ],
+    "sizes": [
+     116,
+     174,
+     232
+    ],
+    "height": 276,
+    "move": "hop",
+    "start": 0.27,
+    "takes": 0.62
+   },
+   {
+    "file": "agents-bot3",
+    "at": [
+     21.25,
+     18.0,
+     14.5
+    ],
+    "sizes": [
+     116,
+     174,
+     232
+    ],
+    "height": 276,
+    "move": "hop",
+    "start": 0.44,
+    "takes": 0.62
+   },
+   {
+    "file": "agents-bot4",
+    "at": [
+     10.0,
+     26.0,
+     14.5
+    ],
+    "sizes": [
+     116,
+     174,
+     232
+    ],
+    "height": 276,
+    "move": "hop",
+    "start": 0.61,
+    "takes": 0.62
+   },
+   {
+    "file": "agents-blink1",
+    "at": [
+     43.75,
+     2.0,
+     14.5
+    ],
+    "sizes": [
+     116,
+     174,
+     232
+    ],
+    "height": 276,
+    "move": "blink",
+    "start": 2.6,
+    "takes": 0.16
+   },
+   {
+    "file": "agents-blink2",
+    "at": [
+     32.5,
+     10.0,
+     14.5
+    ],
+    "sizes": [
+     116,
+     174,
+     232
+    ],
+    "height": 276,
+    "move": "blink",
+    "start": 2.73,
+    "takes": 0.16
+   },
+   {
+    "file": "agents-blink3",
+    "at": [
+     21.25,
+     18.0,
+     14.5
+    ],
+    "sizes": [
+     116,
+     174,
+     232
+    ],
+    "height": 276,
+    "move": "blink",
+    "start": 2.86,
+    "takes": 0.16
+   },
+   {
+    "file": "agents-blink4",
+    "at": [
+     10.0,
+     26.0,
+     14.5
+    ],
+    "sizes": [
+     116,
+     174,
+     232
+    ],
+    "height": 276,
+    "move": "blink",
+    "start": 2.99,
+    "takes": 0.16
+   },
+   {
+    "file": "agents-bot5",
+    "at": [
+     57.25,
+     15.5,
+     19.5
+    ],
+    "sizes": [
+     156,
+     234,
+     312
+    ],
+    "height": 376,
+    "move": "hop",
+    "start": 0.95,
+    "takes": 0.62
+   },
+   {
+    "file": "agents-blink5",
+    "at": [
+     57.25,
+     15.5,
+     19.5
+    ],
+    "sizes": [
+     156,
+     234,
+     312
+    ],
+    "height": 376,
+    "move": "blink",
+    "start": 3.15,
+    "takes": 0.16
+   },
+   {
+    "file": "agents-paper",
+    "at": [
+     33.75,
+     63.5,
+     30.0
+    ],
+    "sizes": [
+     240,
+     360,
+     480
+    ],
+    "height": 184,
+    "move": "slide",
+    "start": 1.45,
+    "takes": 0.5
+   },
+   {
+    "file": "agents-tick",
+    "at": [
+     33.75,
+     63.5,
+     30.0
+    ],
+    "sizes": [
+     240,
+     360,
+     480
+    ],
+    "height": 184,
+    "move": "fade",
+    "start": 2.15,
+    "takes": 0.28
+   },
+   {
+    "file": "agents-full",
+    "at": [
+     0.0,
+     0.0,
+     100.0
+    ],
+    "sizes": [
+     800,
+     1200,
+     1600
+    ],
+    "height": 800,
+    "move": "still",
+    "start": 3.6,
+    "takes": 0.45
+   }
+  ]
+ },
+ "racks": {
+  "end": 3.1,
+  "pictures": [
+   {
+    "file": "plate",
+    "at": [
+     0.0,
+     0.0,
+     100.0
+    ],
+    "sizes": [
+     800,
+     1200,
+     1600
+    ],
+    "height": 800,
+    "move": "base",
+    "start": 0,
+    "takes": 0
+   },
+   {
+    "file": "racks-plate1-new",
+    "at": [
+     3.75,
+     25.0,
+     92.25
+    ],
+    "sizes": [
+     738,
+     1107,
+     1476
+    ],
+    "height": 568,
+    "move": "fade",
+    "start": 0.37,
+    "takes": 0.22
+   },
+   {
+    "file": "racks-plate2-new",
+    "at": [
+     9.5,
+     36.5,
+     72.75
+    ],
+    "sizes": [
+     582,
+     873,
+     1164
+    ],
+    "height": 460,
+    "move": "fade",
+    "start": 0.59,
+    "takes": 0.22
+   },
+   {
+    "file": "racks-plate3-new",
+    "at": [
+     23.0,
+     46.5,
+     71.75
+    ],
+    "sizes": [
+     574,
+     861,
+     1148
+    ],
+    "height": 380,
+    "move": "fade",
+    "start": 0.81,
+    "takes": 0.22
+   },
+   {
+    "file": "racks-plate-new",
+    "at": [
+     18.5,
+     50.0,
+     42.0
+    ],
+    "sizes": [
+     336,
+     504,
+     672
+    ],
+    "height": 352,
+    "move": "fade",
+    "start": 1.6,
+    "takes": 1.05
+   },
+   {
+    "file": "racks-off1",
+    "at": [
+     19.75,
+     0.0,
+     24.75
+    ],
+    "sizes": [
+     198,
+     297,
+     396
+    ],
+    "height": 476,
+    "move": "drop",
+    "start": 0.1,
+    "takes": 0.6
+   },
+   {
+    "file": "racks-on1",
+    "at": [
+     19.75,
+     0.0,
+     24.75
+    ],
+    "sizes": [
+     198,
+     297,
+     396
+    ],
+    "height": 476,
+    "move": "power",
+    "start": 1.45,
+    "takes": 0.55
+   },
+   {
+    "file": "racks-off2",
+    "at": [
+     33.5,
+     10.0,
+     24.75
+    ],
+    "sizes": [
+     198,
+     297,
+     396
+    ],
+    "height": 476,
+    "move": "drop",
+    "start": 0.32,
+    "takes": 0.6
+   },
+   {
+    "file": "racks-on2",
+    "at": [
+     33.5,
+     10.0,
+     24.75
+    ],
+    "sizes": [
+     198,
+     297,
+     396
+    ],
+    "height": 476,
+    "move": "power",
+    "start": 1.8,
+    "takes": 0.55
+   },
+   {
+    "file": "racks-off3",
+    "at": [
+     47.25,
+     19.5,
+     24.75
+    ],
+    "sizes": [
+     198,
+     297,
+     396
+    ],
+    "height": 476,
+    "move": "drop",
+    "start": 0.54,
+    "takes": 0.6
+   },
+   {
+    "file": "racks-on3",
+    "at": [
+     47.25,
+     19.5,
+     24.75
+    ],
+    "sizes": [
+     198,
+     297,
+     396
+    ],
+    "height": 476,
+    "move": "power",
+    "start": 2.15,
+    "takes": 0.55
+   },
+   {
+    "file": "racks-full",
+    "at": [
+     0.0,
+     0.0,
+     100.0
+    ],
+    "sizes": [
+     800,
+     1200,
+     1600
+    ],
+    "height": 800,
+    "move": "still",
+    "start": 3.1,
+    "takes": 0.45
+   }
+  ]
+ },
+ "platform": {
+  "end": 3.4,
+  "pictures": [
+   {
+    "file": "plate",
+    "at": [
+     0.0,
+     0.0,
+     100.0
+    ],
+    "sizes": [
+     800,
+     1200,
+     1600
+    ],
+    "height": 800,
+    "move": "base",
+    "start": 0,
+    "takes": 0
+   },
+   {
+    "file": "platform-plate1-new",
+    "at": [
+     6.25,
+     42.0,
+     39.25
+    ],
+    "sizes": [
+     314,
+     471,
+     628
+    ],
+    "height": 332,
+    "move": "fade",
+    "start": 0.55,
+    "takes": 0.22
+   },
+   {
+    "file": "platform-plate2-new",
+    "at": [
+     23.25,
+     41.0,
+     47.5
+    ],
+    "sizes": [
+     380,
+     570,
+     760
+    ],
+    "height": 424,
+    "move": "fade",
+    "start": 1.05,
+    "takes": 0.22
+   },
+   {
+    "file": "platform-plate3-new",
+    "at": [
+     52.0,
+     40.5,
+     45.25
+    ],
+    "sizes": [
+     362,
+     543,
+     724
+    ],
+    "height": 360,
+    "move": "fade",
+    "start": 1.5,
+    "takes": 0.22
+   },
+   {
+    "file": "platform-plate4-new",
+    "at": [
+     48.75,
+     45.0,
+     44.25
+    ],
+    "sizes": [
+     354,
+     531,
+     708
+    ],
+    "height": 356,
+    "move": "fade",
+    "start": 1.8,
+    "takes": 0.22
+   },
+   {
+    "file": "platform-plate-new",
+    "at": [
+     27.5,
+     38.0,
+     69.5
+    ],
+    "sizes": [
+     556,
+     834,
+     1112
+    ],
+    "height": 420,
+    "move": "fade",
+    "start": 2.3,
+    "takes": 0.5
+   },
+   {
+    "file": "platform-box1",
+    "at": [
+     10.25,
+     31.5,
+     24.75
+    ],
+    "sizes": [
+     198,
+     297,
+     396
+    ],
+    "height": 296,
+    "move": "lower",
+    "start": 0.1,
+    "takes": 0.8
+   },
+   {
+    "file": "platform-box2",
+    "at": [
+     35.75,
+     30.5,
+     24.75
+    ],
+    "sizes": [
+     198,
+     297,
+     396
+    ],
+    "height": 296,
+    "move": "lower",
+    "start": 0.6,
+    "takes": 0.8
+   },
+   {
+    "file": "platform-box3",
+    "at": [
+     69.25,
+     26.5,
+     24.75
+    ],
+    "sizes": [
+     198,
+     297,
+     396
+    ],
+    "height": 296,
+    "move": "lower",
+    "start": 1.1,
+    "takes": 0.75
+   },
+   {
+    "file": "platform-box4",
+    "at": [
+     61.25,
+     32.0,
+     24.75
+    ],
+    "sizes": [
+     198,
+     297,
+     396
+    ],
+    "height": 296,
+    "move": "lower",
+    "start": 1.4,
+    "takes": 0.75
+   },
+   {
+    "file": "platform-box5",
+    "at": [
+     69.25,
+     8.0,
+     24.75
+    ],
+    "sizes": [
+     198,
+     297,
+     396
+    ],
+    "height": 296,
+    "move": "lower",
+    "start": 1.8,
+    "takes": 0.75
+   },
+   {
+    "file": "platform-box6",
+    "at": [
+     61.25,
+     13.5,
+     24.75
+    ],
+    "sizes": [
+     198,
+     297,
+     396
+    ],
+    "height": 296,
+    "move": "lower",
+    "start": 2.1,
+    "takes": 0.75
+   },
+   {
+    "file": "platform-full",
+    "at": [
+     0.0,
+     0.0,
+     100.0
+    ],
+    "sizes": [
+     800,
+     1200,
+     1600
+    ],
+    "height": 800,
+    "move": "still",
+    "start": 3.4,
+    "takes": 0.45
+   }
+  ]
+ }
+}

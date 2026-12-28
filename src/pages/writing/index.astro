@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '@/layouts/Page.astro';
+import Drawing from '@/components/Drawing.astro';
+import DrawOnce from '@/components/DrawOnce.astro';
+import End from '@/components/End.astro';
+import Intro from '@/components/Intro.astro';
+import linkedin from '@data/linkedin-posts.json';
+import papers from '@data/papers.json';
+import { month } from '@/lib/date';
+import { site } from '@/lib/site';
+// The page's own styles come last, so they win over the shared ones.
+import '@/styles/writing.css';
+const posts = (await getCollection('writing')).sort((a, b) => a.data.order - b.data.order);
+---
+<Page title={`Writing by ${site.name}`} description="Posts about LLM serving, GPU power, distributed training and AI agents, with charts from real measurements." image="writing">
+<Intro plate="pages"><h1>What I find when I measure ML systems, written down.</h1></Intro>
+<h2 style="margin-top:0">Posts</h2>
+<ol class="cards posts">{posts.map((p, i) => <li class:list={['card', { full: i === 0 }]}><Drawing name={`post-${p.id}`} /><div><p class="date">{month(p.data.date)}</p><h3><a class="hit" href={`/writing/${p.id}/`}>{p.data.title}</a></h3><p>{p.data.summary}</p></div></li>)}</ol>
+<h2>Short posts on LinkedIn</h2>
+<ol class="cards">{linkedin.map((p) => <li class="card"><p class="date">{p.date}</p><h3><a class="hit" href={`https://www.linkedin.com/feed/update/urn:li:activity:${p.id}/`}>{p.title}</a></h3><p>{p.text}</p></li>)}</ol>
+<h2 id="papers">Papers</h2>
+<ol class="cards">{papers.map((p) => <li class="card"><p class="date">{p.venue}</p><h3><a class="hit" href={`https://ieeexplore.ieee.org/document/${p.id}`}>{p.title}</a></h3><p>{p.text}</p></li>)}</ol>
+<p class="note">I’m first author on both, from my time at NIT Sikkim. The links open on IEEE Xplore.</p>
+<End title="Working on something similar? I’d like to compare notes." main={['Email me', `mailto:${site.email}`]} other={['See my work', '/work/']} />
+<DrawOnce />
+</Page>

@@ -1,0 +1,72 @@
+---
+/** All 42 blind tests: measured and predicted power. Data: data/blind-tests.json */
+import t from '@data/blind-tests.json';
+const gpus = ['a100', 'h100', 'h200', 'b200'], pct = (v: number) => `${v < 0 ? '\u2212' : '+'}${Math.abs(v).toFixed(1)}%`;
+const start = t.runs.findIndex((r) => r.gpu === 'h200' && r.model === 'mistral_7b'), m = t.runs[start].m;
+let dip = 120; for (let i = 120; i < 540; i++) if (m[i] < m[dip]) dip = i; // open on the deepest drop
+const cells = t.models.map((model) => ({ name: model.name, runs: gpus.map((g) => { const i = t.runs.findIndex((r) => r.gpu === g && r.model === model.id); return i < 0 ? null : { i, g: g.toUpperCase(), ...t.runs[i] }; }) }));
+---
+<section class="run lab" aria-label="Measured and predicted power for 42 tests" data-start={start}>
+<div><h3 data-name>{t.models.find((x) => x.id === t.runs[start].model)!.name} on an {t.runs[start].gpu.toUpperCase()}</h3><p class="got" aria-live="polite">Energy above idle {pct(t.runs[start].above)}, total energy {pct(t.runs[start].total)}.</p>
+<div class="plot"></div>
+<p class="key"><span><i></i>Measured <b data-mv></b></span><span class="kp"><i></i>Predicted <b data-pv></b></span></p>
+<div class="whole" aria-hidden="true"></div>
+<div class="scrub"><label for="sec">Move through the ten minutes. Now at <span data-at-time></span></label><input id="sec" type="range" min="0" max="599" step="1" value={dip} /></div>
+<div class="turn"><button type="button" data-prev>Previous test</button><button type="button" data-next>Next test</button></div></div>
+<div><table class="grid"><thead><tr><th scope="col">Model</th>{gpus.map((g) => <th scope="col">{g.toUpperCase()}</th>)}</tr></thead>
+<tbody>{cells.map((c) => <tr><th scope="row">{c.name}</th>{c.runs.map((r) => r ? <td><button type="button" data-i={r.i} class:list={{ miss: !r.passed }} aria-label={`${c.name} on ${r.g}: ${pct(r.above)}, ${r.passed ? 'passed' : 'missed a check'}`}><i aria-hidden="true"></i>{pct(r.above)}</button></td> : <td class="none"><span role="img" aria-label="not tested">&ndash;</span></td>)}</tr>)}</tbody></table>
+<p class="marks"><span><i></i>passed all four checks</span><span class="miss"><i></i>missed at least one</span></p></div></section>
+<script>
+  // @ts-nocheck
+  import dataUrl from '@data/blind-tests.json?url';
+  // The recordings are large, so they load when the section is close.
+  const lab = document.querySelector('.lab');
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); fetch(dataUrl).then((r) => r.json()).then(start); } }, { rootMargin: '1200px' }).observe(lab);
+
+  function start(TESTS) {
+
+
+
+    const $ = s => document.querySelector(s), runs = TESTS.runs, plot = $('.plot'), sec = $('#sec'), whole = $('.whole'), cells = [...document.querySelectorAll('[data-i]')];
+    const names = Object.fromEntries(TESTS.models.map(m => [m.id, m.name])), CHECKS = ['total energy', 'energy above idle', 'the shape of the curve', 'step time'];
+    const pct = v => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(1) + '%', list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
+    let cur = +lab.dataset.start, geo, over = null;
+    const SPAN = 120;                                     // seconds in the close-up
+    const path = (a, X, Y) => { let d = '', pen = 0; a.forEach((v, i) => { if (v === null) { pen = 0; return; } d += (pen ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); pen = 1; }); return d; };
+    const clock = i => `${Math.floor(i / 60)}:${String(i % 60).padStart(2, '0')}`;
+    function draw() {
+      const r = runs[cur], n = r.m.length, w = plot.clientWidth, h = Math.round(Math.max(190, Math.min(320, w * .36))), L = 46, B = 28, T = 10;
+      if (!w) return;
+      const at = Math.min(+sec.value, n - 1), from = Math.max(0, Math.min(n - 1 - SPAN, at - SPAN / 2)), to = from + SPAN;
+      const lim = TESTS.limit_w[r.gpu], top = Math.max(lim, ...r.m, ...r.p), step = lim > 700 ? 250 : lim > 500 ? 200 : 100;
+      const X = i => L + i / SPAN * (w - L - 6), Y = v => T + (1 - v / top) * (h - T - B);
+      let s = '';
+      for (let v = 0; v <= top; v += step) s += `<path class="g" d="M${L} ${Y(v)}H${w}"/><text x="${L - 8}" y="${Y(v) + 5}" text-anchor="end">${v}</text>`;
+      for (let i = Math.ceil(from / 30) * 30; i <= to; i += 30) s += `<text x="${Math.max(L + 14, Math.min(w - 16, X(i - from)))}" y="${h - 6}" text-anchor="middle">${clock(i)}</text>`;
+      const gap = r.m.findIndex((v, i) => v === null && i >= from && i <= to);
+      if (gap >= 0) s += `<text x="${Math.min(w - 100, X(gap - from) + 6)}" y="${Y(top * .8)}">meter stalled</text>`;
+      plot.innerHTML = `<svg viewBox="0 0 ${w} ${h}" height="${h}" role="img" aria-label="Power in watts, measured and predicted, from ${clock(from)} to ${clock(to)}"><g>${s}</g><path class="m" d="${path(r.m.slice(from, to + 1), X, Y)}"/><path class="p" d="${path(r.p.slice(from, to + 1), X, Y)}"/><path class="x" d=""/></svg>`;
+      const ox = i => 1 + i / (n - 1) * (w - 2), oy = v => 4 + (1 - v / top) * 44;
+      whole.innerHTML = `<svg viewBox="0 0 ${w} 52" height="52"><rect x="${ox(from)}" y="1" width="${ox(to) - ox(from)}" height="50" rx="4"/><path class="m" d="${path(r.m, ox, oy)}"/></svg>`;
+      geo = { X, L, w, h, B, T, from }; mark();
+    }
+    function mark() {
+      const r = runs[cur], i = Math.min(over ?? +sec.value, r.m.length - 1), m = r.m[i] === null ? 'no reading' : r.m[i] + ' W';
+      $('[data-mv]').textContent = m; $('[data-pv]').textContent = r.p[i] + ' W'; $('[data-at-time]').textContent = clock(i);
+      if (over === null) sec.setAttribute('aria-valuetext', `${clock(i)}, measured ${m}, predicted ${r.p[i]} W`);
+      plot.querySelector('.x')?.setAttribute('d', `M${geo.X(i - geo.from).toFixed(1)} ${geo.T}V${geo.h - geo.B}`);
+    }
+    function show(i) {
+      cur = (i + runs.length) % runs.length; const r = runs[cur], miss = CHECKS.filter((_, k) => r.checks[k] === 'F');
+      $('[data-name]').textContent = `${names[r.model]} on an ${r.gpu.toUpperCase()}`.replace('an B200', 'a B200');
+      $('.got').textContent = `Energy above idle ${pct(r.above)}, total energy ${pct(r.total)}. ` + (miss.length ? `Missed the check on ${list(miss)}.` : 'Passed all four checks.') + (r.m.includes(null) ? ' The meter stalled for 13 seconds, which explains the miss on shape.' : '');
+      cells.forEach(c => c.setAttribute('aria-pressed', c.dataset.i == cur)); draw();
+    }
+    cells.forEach(c => c.onclick = () => { show(+c.dataset.i); const b = $('[data-name]').getBoundingClientRect(); if (b.top < 0) $('.lab').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); });
+    $('[data-prev]').onclick = () => show(cur - 1); $('[data-next]').onclick = () => show(cur + 1);
+    sec.oninput = draw;
+    plot.onpointermove = e => { if (e.pointerType === 'touch') return; const b = plot.getBoundingClientRect(); over = geo.from + Math.max(0, Math.min(SPAN, Math.round((e.clientX - b.left - geo.L) / (geo.w - geo.L - 6) * SPAN))); mark(); };
+    plot.onpointerleave = () => { over = null; mark(); };
+    show(cur); new ResizeObserver(draw).observe(plot);
+  }
+</script>

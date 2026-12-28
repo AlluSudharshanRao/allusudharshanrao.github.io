@@ -1,0 +1,25 @@
+---
+import { getCollection, render } from 'astro:content';
+import Page from '@/layouts/Page.astro';
+import CountUp from '@/components/CountUp.astro';
+import End from '@/components/End.astro';
+import Intro from '@/components/Intro.astro';
+import { forProjects } from '@/components/prose';
+import { site } from '@/lib/site';
+// The page's own styles come last, so they win over the shared ones.
+import '@/styles/work.css';
+import '@/styles/project.css';
+export async function getStaticPaths() {
+  return (await getCollection('work')).map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props, { Content } = await render(p), d = p.data;
+---
+<Page title={`${d.name}, by ${site.name}`} description={d.description} image={`work-${p.id}`} type="article">
+  <Intro plate={d.plate}>
+    <p class="crumb"><a href="/work/">Work</a> / {d.name}</p>
+    <h1>{d.title}</h1>
+  </Intro>
+  <Content components={forProjects} />
+  <End title={`Next project: ${d.nextName}`} main={[d.nextButton, `/work/${d.next}/`]} other={['All work', '/work/']} />
+  <CountUp />
+</Page>

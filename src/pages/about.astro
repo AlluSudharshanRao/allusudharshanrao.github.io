@@ -1,0 +1,35 @@
+---
+import Page from '@/layouts/Page.astro';
+import Drawing from '@/components/Drawing.astro';
+import DrawOnce from '@/components/DrawOnce.astro';
+import End from '@/components/End.astro';
+import Intro from '@/components/Intro.astro';
+import { person } from '@/lib/person';
+import { site } from '@/lib/site';
+import { skills } from '@/lib/skills';
+---
+<Page title={`About ${site.name}`} description="Master’s student in Computer Engineering at NYU, working on LLM serving, GPU measurement, and the platforms and agents around models." image="about" jsonLd={person}>
+<Intro plate="gpu"><h1>I work on the systems between a model and the hardware it runs on.</h1></Intro>
+<div class="story">
+<p>I’m Sudharshan, a master’s student in Computer Engineering at NYU. My research is on LLM serving: I built a simulator that follows how vLLM schedules requests and predicts how much power the GPU will draw.</p>
+<p>I also build what sits around the model: agents that diagnose failed GPU jobs, search over millions of passages, and a Kubernetes platform that takes models from staging to production.</p>
+<p>I got interested in ML systems while studying them, and I really wanted to learn more by building them myself.</p>
+</div>
+<h2>From the agents down to the GPU</h2>
+<ol class="cards layers"><li class="card full row"><h3><a class="hit" href="/work/jobdx/">Agents</a></h3><p>JobDx finds out why a GPU job failed. A verifier checks the evidence before the answer reaches an engineer.</p><Drawing name="about-1" /></li>
+<li class="card full row"><h3><a class="hit" href="/work/multi-tone/">Platform</a></h3><p>Multi-Tone runs on Kubernetes and moves new models safely into production. In a team of four, my part was mainly platform and deployment.</p><Drawing name="about-2" /></li>
+<li class="card full row"><h3><a class="hit" href="/work/passage-search/">Training and retrieval</a></h3><p>I fine-tuned a model that searches 8.8 million passages, and tuned an index 43 times faster than exact search. The drawing shows search quality (MRR@10).</p><Drawing name="about-3" /></li>
+<li class="card full row"><h3><a class="hit" href="/work/gpu-power-simulator/">LLM serving</a></h3><p>My simulator follows how vLLM schedules requests and predicts how much power the GPU will draw, second by second.</p><Drawing name="about-4" /></li>
+<li class="card full row"><h3><a class="hit" href="/writing/reading-gpu-power-in-time-and-frequency/">GPU</a></h3><p>I measured power directly on six types of NVIDIA GPU, from the A100 to the B200.</p><Drawing name="about-5" /></li></ol>
+<h2 id="skills">Skills</h2>
+<dl class="skills">
+{skills.map(([name, list]) => <div><dt>{name}</dt><dd><ul>{list.map((s) => <li>{s}</li>)}</ul></dd></div>)}
+</dl>
+<h2>Education</h2>
+<ol class="cards">
+<li class="card"><p class="date">Graduating May 2027</p><h3>MS Computer Engineering, NYU</h3><p>GPA 3.9 of 4.0. Teaching assistant for Deep Learning and Database Systems.</p></li>
+<li class="card"><p class="date">2020 to 2024</p><h3>B.Tech Computer Science, NIT Sikkim</h3></li>
+</ol>
+<End title="I’m looking for full-time roles from June 2027, and internships in spring 2027." main={['Email me', `mailto:${site.email}`]} other={['See my experience', '/experience/']} />
+<DrawOnce />
+</Page>

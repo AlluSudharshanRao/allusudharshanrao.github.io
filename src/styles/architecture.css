@@ -1,0 +1,16 @@
+/* Architecture diagrams. */
+
+.arch{margin:0}.arch svg{display:block;width:100%;height:auto;overflow:visible}.arch .wide{max-width:74rem}.arch .tall{display:none;max-width:30rem}
+.arch .zone{fill:color-mix(in srgb,var(--edge) 11%,transparent);stroke:none}.arch text{font-family:"Plex Sans",sans-serif}
+.arch .zt,.arch .et,.arch .ps{font-size:13px;fill:var(--muted)}.arch .pt{font-size:15px;font-weight:600;fill:var(--text)}
+.arch .part rect{fill:var(--bg);stroke:var(--edge);stroke-width:1.25}.arch .soon rect{stroke-dasharray:5 4}.arch .mine{fill:var(--mid)}
+.arch .e{fill:none;stroke:var(--mid);stroke-width:2.25}.arch .h{fill:var(--mid)}
+.arch .e.side{stroke:var(--text);stroke-width:1.25}.arch .h.side{fill:var(--text)}.arch .e.soon{stroke:var(--edge);stroke-width:1.5;stroke-dasharray:5 4}.arch .h.soon{fill:var(--edge)}
+.arch .hint{display:none;color:var(--muted);font-size:.9375rem;margin-bottom:1rem}
+.arch .parts{list-style:none;padding:0;margin-top:1.75rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1.5rem 2rem}
+.arch .parts h3{font-weight:500;font-size:1.375rem;letter-spacing:-.02em;margin-bottom:.35rem}.arch .parts p{max-width:42rem}
+.arch.live .hint{display:block}.arch.live .part{cursor:pointer;outline:none}.arch.live .part:hover rect{stroke:var(--text)}.arch.live .part[aria-pressed=true] rect{stroke:var(--text);stroke-width:2.5}
+.arch.live .part:focus-visible rect{stroke:var(--mid);stroke-width:4}
+.arch.live .parts{display:block;margin-top:1.25rem;min-height:7rem}.arch.live .parts li:not(.on){display:none}
+.mk{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--mid);margin-right:.45rem}
+@media (max-width:75rem){.arch .wide{display:none}.arch .tall{display:block}.arch.live .parts{position:sticky;bottom:0;z-index:2;min-height:0;margin-top:1rem;padding:.85rem 0 1rem;background:var(--bg);border-top:1px solid var(--edge)}.arch.live .parts h3{font-size:1.125rem;margin-bottom:.15rem}.arch.live .parts p{font-size:.9375rem;line-height:1.45}}

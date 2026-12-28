@@ -1,0 +1,113 @@
+/* Shared by every page. */
+@font-face{font-family:"Space Grotesk";src:url(/fonts/space-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Plex Sans";src:url(/fonts/ibm-plex-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 700;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-display:swap}
+/* Arial, stretched to the same width as our fonts, so text doesn't move when they arrive. */
+@font-face{font-family:"Grotesk Fallback";src:local("Arial"),local("Liberation Sans");size-adjust:111.3%;ascent-override:88.4%;descent-override:26.2%;line-gap-override:0%}
+@font-face{font-family:"Plex Fallback";src:local("Arial"),local("Liberation Sans");size-adjust:101.6%;ascent-override:100.9%;descent-override:27.1%;line-gap-override:0%}
+:root{color-scheme:light;--bg:#faf8f5;--text:#1b1613;--muted:#655c55;--edge:#81766d;--short:#f2a65a;--mid:#e2602f;--long:#b5321a;--tip:#1b1613}
+:root[data-theme=dark]{color-scheme:dark;--bg:#131012;--text:#f6f0ea;--muted:#b5aaa2;--edge:#82766f;--short:#ffd9a3;--mid:#f58a45;--long:#cf4527;--tip:#fff6ea}
+/* Without JavaScript the theme still follows the system. */
+@media (prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--bg:#131012;--text:#f6f0ea;--muted:#b5aaa2;--edge:#82766f;--short:#ffd9a3;--mid:#f58a45;--long:#cf4527;--tip:#fff6ea}}
+/* One place to change the size of everything. Percent keeps the reader's own text size setting. */
+html{font-size:95%;--gutter:clamp(1.25rem,5vw,5rem)}
+@media (min-width:44.01rem){html{font-size:90%}}
+@media (min-width:64rem){html{--gutter:min(8vw,8rem)}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:400 1.0625rem/1.55 "Plex Sans","Plex Fallback",system-ui,sans-serif;transition:background-color .3s,color .3s}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px;text-decoration-color:var(--edge)}a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:3px solid var(--mid);outline-offset:4px;border-radius:3px}
+button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--edge);border-radius:99px;min-height:2.75rem;padding:.3rem 1.1rem;cursor:pointer}button:hover{border-color:var(--text)}
+.go{display:flex;flex-wrap:wrap;gap:.75rem}
+.go a{display:inline-grid;place-items:center;min-height:3.25rem;padding:0 1.6rem;border-radius:99px;border:1px solid var(--edge);text-decoration:none;font-weight:550}
+.go a:hover{border-color:var(--text)}.go .main{background:var(--text);color:var(--bg);border-color:var(--text)}.go .main:hover{opacity:.86}
+
+.page{max-width:108rem;margin-inline:auto;padding:0 var(--gutter)}
+header{display:flex;justify-content:space-between;align-items:center;min-height:5rem}
+nav{display:flex;gap:1.75rem}nav a{text-decoration:none;padding:.65rem 0}nav a:hover{text-decoration:underline}nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--mid);text-decoration-thickness:3px;text-underline-offset:.45em}
+h1,h2,h3{font-family:"Space Grotesk","Grotesk Fallback",sans-serif;text-wrap:balance}
+h1{font-weight:500;font-size:clamp(2.4rem,4.59vw,4.75rem);line-height:1.04;letter-spacing:-.04em;max-width:17em;margin:clamp(1.5rem,6.3vh,5rem) 0 clamp(2rem,4.5vh,3.5rem) -.04em}
+/* The top of a page: the headline with a 3D object beside it, or above it on phones. */
+.intro{--w:min(45.3vw,52rem);display:grid;grid-template-columns:minmax(0,1fr) calc(var(--w) - var(--gutter));column-gap:clamp(1.5rem,3vw,3.5rem);align-items:center}
+.obj{position:relative;width:var(--w);aspect-ratio:2;margin:-.6rem 0 1.4rem}.obj img{position:absolute;height:auto;max-width:none}.obj img:not(.still){display:none}
+@media (max-width:44rem){.intro{--w:min(100vw - 2*var(--gutter),26rem);grid-template-columns:minmax(0,1fr)}.obj{order:-1;margin:.25rem auto 0}.intro h1,.intro .crumb{margin-top:.75rem}}
+/* How the object puts itself together. --s and --l are when a piece starts and how long it takes, --end is when the finished picture takes over. */
+@media (prefers-reduced-motion:no-preference){.obj img:not(.still){display:block}
+.obj.go .base{animation:gone .01s calc(var(--end) + .5s) forwards}.obj.go img:not(.base){animation:var(--n) var(--l) var(--e,linear) var(--s) both,gone .01s calc(var(--end) + .5s) forwards}
+.obj.go img.still.still{animation:show .45s linear var(--end) both}.obj .blink{opacity:0}.obj.go img.blink.blink{animation-fill-mode:none,forwards}.obj.wait img:not(.base){animation:none!important;opacity:.004!important;will-change:transform,opacity}
+.obj .fade{--n:show}.obj .hop{--n:hop;transform-origin:50% 96%}.obj .drop{--n:drop}.obj .lower{--n:lower;--e:cubic-bezier(.3,.1,.25,1)}.obj .slide{--n:slide;--e:cubic-bezier(.2,.7,.2,1)}.obj .power{--n:power}.obj .blink{--n:blink;--e:step-end}
+.obj .wipe{--n:wipe;--e:cubic-bezier(.4,.1,.5,1)}.obj .pop{--n:pop;transform-origin:50% 98%}.obj .deal{--n:deal;--e:cubic-bezier(.2,.7,.2,1)}.obj .scan{--n:scan;--e:ease-in-out}.obj .plug{--n:plug;--e:cubic-bezier(.3,.7,.3,1)}
+@keyframes show{from{opacity:0}}@keyframes gone{to{visibility:hidden}}@keyframes blink{0%,99%{opacity:1}100%{opacity:0}}
+@keyframes hop{0%{opacity:0;transform:translateY(calc(var(--w)*-.13));animation-timing-function:cubic-bezier(.5,0,.9,.6)}18%{opacity:1}48%{transform:none}60%{transform:scale(1.07,.9)}78%{transform:translateY(calc(var(--w)*-.011)) scale(.98,1.02)}100%{transform:none}}
+@keyframes drop{0%{opacity:0;transform:translateY(calc(var(--w)*-.15));animation-timing-function:cubic-bezier(.5,0,.9,.6)}20%{opacity:1}62%{transform:none}78%{transform:translateY(calc(var(--w)*-.005))}100%{transform:none}}
+@keyframes lower{0%{opacity:0;transform:translateY(calc(var(--w)*-.15))}25%{opacity:1}100%{transform:none}}
+@keyframes slide{0%{opacity:0;transform:translate(calc(var(--w)*.09),calc(var(--w)*.045))}40%{opacity:1}100%{transform:none}}
+@keyframes power{0%,14%{opacity:0}18%{opacity:.8}26%{opacity:.15}48%{opacity:.35}56%{opacity:1}66%{opacity:.6}100%{opacity:1}}
+@keyframes wipe{from{clip-path:polygon(-50% 0,0 0,-50% 100%,-100% 100%)}to{clip-path:polygon(-50% 0,150% 0,100% 100%,-100% 100%)}}
+@keyframes pop{0%{opacity:0;transform:scale(.2)}30%{opacity:1}60%{transform:scale(1.1)}80%{transform:scale(.97)}100%{transform:none}}
+@keyframes deal{0%{opacity:0;transform:translate(calc(var(--w)*.06),calc(var(--w)*-.14)) rotate(14deg)}35%{opacity:1}100%{transform:none}}
+@keyframes scan{0%{opacity:0;transform:translate(calc(var(--w)*.22),calc(var(--w)*.03))}15%{opacity:1}45%{transform:translate(calc(var(--w)*-.14),calc(var(--w)*-.01))}70%{transform:translate(calc(var(--w)*.03),calc(var(--w)*-.06))}100%{transform:none}}
+@keyframes plug{0%{opacity:0;transform:translate(calc(var(--w)*-.07),calc(var(--w)*.026))}30%{opacity:1}100%{transform:none}}}
+.story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem clamp(1.5rem,3.15vw,3.5rem);align-items:start;font-size:1.125rem;line-height:1.55}
+h2{font-weight:500;font-size:clamp(1.75rem,2.7vw,2.75rem);letter-spacing:-.03em;line-height:1.1;margin:clamp(4.5rem,10.8vh,8rem) 0 1.5rem}
+.layers h3{font-weight:500;font-size:clamp(1.5rem,2.07vw,2.1rem);letter-spacing:-.03em;line-height:1.1}
+.layers p{max-width:34rem}
+/* Skills: one row a group, its name on the left. */
+.skills>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:.4rem 2rem;align-items:baseline;padding:1.1rem 0;border-top:1px solid color-mix(in srgb,var(--edge) 45%,transparent)}.skills>div:last-child{border-bottom:1px solid color-mix(in srgb,var(--edge) 45%,transparent)}
+.skills dt{color:var(--muted)}.skills dd{margin:0}.skills ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem 1.6rem;font-size:1.125rem;font-weight:500}
+@media (max-width:44rem){.skills>div{grid-template-columns:minmax(0,1fr)}.skills ul{gap:.3rem 1.25rem}}
+svg{display:block;width:100%;max-width:21.25rem;height:auto;overflow:visible}
+svg text{fill:var(--muted);font:400 13px "Plex Sans",sans-serif}
+.l{fill:none;stroke:var(--mid);stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round}.thin{stroke:var(--short);stroke-width:2}
+.d{fill:var(--mid)}.ring{fill:var(--bg);stroke:var(--text);stroke-width:2.75}.b{fill:var(--mid)}
+@media (prefers-reduced-motion:no-preference){
+.wait .l{stroke-dasharray:1;stroke-dashoffset:1}.wait .b{transform:scaleX(0)}
+.l{transition:stroke-dashoffset 1.3s cubic-bezier(.4,0,.2,1)}.b{transform-box:fill-box;transform-origin:left;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.wait .l,.wait .b{transition:none}}
+.end{padding-block:clamp(4.5rem,10.8vh,8rem) 3rem}.end h2{margin:0 0 1.5rem}.end .go{align-items:center}
+@media (max-width:64rem){.story{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:44rem){header{min-height:4rem}nav{gap:1.2rem}.story{grid-template-columns:minmax(0,1fr)}.go a{flex:1;white-space:nowrap;padding:0 1rem}}
+@media (max-width:23rem){nav{gap:.7rem;font-size:.9375rem}header button{padding:.3rem .7rem;font-size:.9375rem}}
+
+html:not(.js) [data-theme-toggle],html:not(.js) [data-menu]{display:none}
+.skip{position:absolute;left:1rem;top:-6rem;z-index:9;background:var(--text);color:var(--bg);padding:.7rem 1.1rem;border-radius:8px}.skip:focus{top:1rem}
+footer{border-top:1px solid color-mix(in srgb,var(--edge) 45%,transparent);margin-top:2rem;padding:1.5rem 0 2.5rem;display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;align-items:center;color:var(--muted);font-size:.9375rem}
+footer a{color:var(--text);padding:.5rem 0}footer span{margin-left:auto}footer button{color:var(--text);font-size:.9375rem;min-height:2.5rem}
+kbd{font:inherit;color:var(--muted);margin-left:.5rem}
+/* Quick menu */
+dialog{margin:12vh auto auto;width:min(36rem,calc(100vw - 2rem));padding:0;border:1px solid var(--edge);border-radius:16px;background:var(--bg);color:var(--text);overflow:hidden}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+dialog input{width:100%;font:inherit;font-size:1.125rem;color:inherit;background:none;border:0;border-bottom:1px solid var(--edge);padding:1.1rem 1.25rem}dialog input:focus-visible{outline:none;border-bottom-color:var(--mid);box-shadow:0 1px 0 var(--mid)}dialog input::placeholder{color:var(--muted);opacity:1}
+dialog ul{list-style:none;padding:.5rem;max-height:min(24rem,60vh);overflow-y:auto}
+dialog li{display:flex;justify-content:space-between;gap:1rem;padding:.65rem .75rem;border-radius:8px;cursor:pointer}dialog li span{color:var(--muted);font-size:.9375rem;flex:none}
+dialog li[aria-selected=true]{background:color-mix(in srgb,var(--edge) 24%,transparent);box-shadow:inset 3px 0 0 var(--mid)}dialog li[aria-selected=true] span{color:var(--text)}
+dialog p{padding:1rem 1.25rem;color:var(--muted)}
+@media (max-width:44rem){footer span{margin-left:0;width:100%}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}main{outline:none}
+/* On phones the five links need the whole row, so the theme button is in the footer there. */
+footer [data-theme-toggle]{display:none}
+@media (max-width:44rem){header [data-theme-toggle]{display:none}.js footer [data-theme-toggle]{display:inline-flex;align-items:center}header nav{flex:1;justify-content:space-between;gap:.5rem;max-width:24rem}}
+@media (max-width:23rem){header nav{font-size:.9375rem}}
+
+/* Cards. The link with class "hit" covers its whole card. */
+.cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.25rem,1.8vw,1.75rem)}
+.card{--card:color-mix(in srgb,var(--text) 4%,var(--bg));position:relative;display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid color-mix(in srgb,var(--edge) 50%,transparent);border-radius:20px;padding:clamp(1.25rem,1.98vw,2rem);transition:border-color .2s,transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card.full{grid-column:1/-1}.card h3{font-weight:500;font-size:clamp(1.375rem,1.71vw,1.75rem);letter-spacing:-.025em;line-height:1.15}
+.card .ring{fill:var(--card)}.card button{background:var(--card)}.card svg{max-width:none}
+.card .date{color:var(--muted)}.card .date+h3{margin-top:.5rem}.card h3+p,.card h3+.place+p{margin-top:.75rem}.card h3+.place{margin-top:.35rem}.card .place{color:var(--muted)}
+.hit::after{content:"";position:absolute;inset:0;border-radius:20px}.card a:not(.hit),.card button{position:relative;z-index:1}
+.card h3 .hit{text-decoration-color:var(--mid);text-decoration-thickness:2px}
+.hit:focus-visible{outline:none}.hit:focus-visible::after{outline:3px solid var(--mid);outline-offset:4px}
+/* A little depth: cards that lead somewhere lift, and their drawing comes forward. The text stays straight. */
+.card{box-shadow:0 10px 24px -20px rgb(0 0 0/.35)}
+.card figure,.card>svg{pointer-events:none;position:relative;z-index:1}.card figure button{pointer-events:auto}
+@media (hover:hover){.card:hover{border-color:var(--mid)}
+@media (prefers-reduced-motion:no-preference){
+.card figure>svg,.card figure>.race,.card>svg{transition:transform .35s cubic-bezier(.2,.7,.2,1),filter .35s}
+.card:has(.hit):hover{transform:translateY(-4px);box-shadow:0 20px 36px -22px rgb(0 0 0/.55)}
+.card:has(.hit):hover figure>svg,.card:has(.hit):hover figure>.race,.card:has(.hit):hover>svg{transform:translateY(-3px) scale(1.025);filter:drop-shadow(0 7px 5px rgb(0 0 0/.22))}
+/* Keeps the pointer on the card while it lifts, so it doesn't flicker at the edge. */
+.card:has(.hit):hover::before{content:"";position:absolute;inset:0 0 -6px;z-index:-1}}}
+/* A wide card with its text on the left and the rest on the right. */
+.row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) minmax(0,21.25rem);gap:.75rem clamp(1.5rem,2.7vw,3rem);align-items:center}.card.row h3+p{margin-top:0}
+@media (max-width:64rem){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row svg{grid-column:2;grid-row:1/3}.row h3{align-self:end}.row>p{grid-column:1;align-self:start}}
+@media (max-width:44rem){.cards,.row{grid-template-columns:minmax(0,1fr)}.row svg{grid-column:1;grid-row:auto;margin-top:.5rem}}

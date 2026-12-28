@@ -1,0 +1,6 @@
+---
+/** The last section of a page: one line and up to two buttons. */
+interface Props { title: string; main: [string, string]; other?: [string, string] }
+const { title, main, other } = Astro.props;
+---
+<section class="end"><h2>{title}</h2><div class="go"><a class="main" href={main[1]}>{main[0]}</a>{other && <a href={other[1]}>{other[0]}</a>}</div></section>

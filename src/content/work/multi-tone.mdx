@@ -1,0 +1,102 @@
+---
+name: "Multi-Tone"
+title: "A writing assistant for team chat, and the platform behind it."
+description: "A writing assistant for Zulip chat and the Kubernetes platform behind it, built by a team of four. My part was mainly platform and deployment."
+order: 4
+plate: "platform"
+sub: "Team of four, my part mainly platform and deployment"
+say: "Suggests how to reword a message in Zulip chat, on a platform built to retrain and release its own models."
+big: "Canary first"
+what: "A new tone model needs a macro F1 score of at least 0.70 to get that far. We have no saved scores for the models, so this is the release rule, not a result."
+drawing: "multi-tone"
+caption: "The path a new model has to take. It runs on Kubernetes, set up with Terraform and Ansible."
+code: "https://github.com/AlluSudharshanRao/Multi-Tone-Communication-Assistant-for-Zulip---MLOps"
+next: "gpu-power-simulator"
+nextName: "GPU power simulator"
+nextButton: "See the simulator"
+---
+
+import ReleaseGate from '@/components/charts/ReleaseGate.astro';
+
+<Intro>
+
+Multi-Tone adds a button to Zulip that rewrites your message in three tones: formal, friendly and neutral. What people do with the suggestions can train the next model.
+
+Four of us built it. My part was mainly the platform and deployment: getting it running, and getting new models out safely.
+
+<Fragment slot="result">
+<Result big="1 → 4 → 1">Copies of the tone model as I sent it a lot of requests, then stopped. The platform added and removed them on its own.</Result>
+<Links code="https://github.com/AlluSudharshanRao/Multi-Tone-Communication-Assistant-for-Zulip---MLOps" />
+</Fragment>
+</Intro>
+
+<h2 id="how">How it works</h2>
+
+<Lead>Production answers people. The loop around it is meant to learn from what they pick, and to test a new model before it goes live.</Lead>
+
+<Architecture id="multitone" first={8} />
+
+<Note><Mark />marks the parts I mostly built.</Note>
+
+## Try to release a model
+
+<Lead>A new model goes to a canary first, a separate copy used only for testing. It reaches people if it passes every check. Pick a model, or set the scores yourself.</Lead>
+
+<ReleaseGate />
+
+<Note>The rules are the project’s own. The scores are examples for you to change, not results. The score is F1, which counts both missed and wrong labels. The model that writes the suggestions has one more check, a limit on its error.</Note>
+
+## The bug that skipped the canary
+
+<Columns two>
+<Point title="What was wrong">Each model has a label that says where it should run. My first version moved the canary label and the production label at the same moment. Any production copy that started after that would load the new model before the canary had tested it.</Point>
+<Point title="What I changed">Now only the canary label moves first. Production moves after every check passes, and the two models always move together. If a score is missing, that counts as a fail.</Point>
+</Columns>
+
+## It grows when it’s busy
+
+<Side>
+
+I sent the tone model a steady stream of requests to test the scaling. CPU use reached more than three times its target, so Kubernetes went from one copy to four.
+
+When the requests stopped, it went back to one.
+
+<Drawing slot="drawing" name="scaling" />
+</Side>
+
+<Note>Recorded on the staging copy in April 2026. The target was 70% CPU and the peak was 240%. I noted the number of copies, but not the times between them.</Note>
+
+## How it’s meant to learn
+
+<Flow loop>
+<Step title="Someone writes">They ask for suggestions and pick one, change it, or ignore it.</Step>
+<Step title="It saves the choice">If they changed the wording, the new version becomes a training example.</Step>
+<Step title="It checks every night">Is there a good reason to train again?</Step>
+<Step title="It trains and tests">A new model is trained, then goes through the checks above.</Step>
+</Flow>
+
+<Lead spaced>Any one of these is a good reason:</Lead>
+
+- 500 new pieces of feedback have come in.
+- People approved fewer than 70% of suggestions over the last week.
+- New messages look different from the ones it was trained on. For this it compares things like length and politeness, and doesn’t keep the message itself.
+
+## What I built
+
+<Columns two>
+<Point title="The servers">Two machines running Kubernetes (k3s) on Chameleon, a research cloud. Terraform and Ansible set them up from code.</Point>
+<Point title="Releases">GitHub Actions workflows to build, release and roll back, with separate staging, canary and production copies.</Point>
+<Point title="Watching over it">Prometheus and Grafana dashboards, alerts by email, automatic scaling, and scheduled backups.</Point>
+<Point title="The button in Zulip">The change to Zulip’s own code that shows the suggestions, and most of the setup that runs Zulip itself.</Point>
+</Columns>
+
+<Note>My teammates led the models, the training data and the serving code. One of them started the nightly check and the retraining workflow, and I developed both further.</Note>
+
+## Where it falls short
+
+<Columns two>
+<Point title="It never retrained on its own">Every nightly run of the retraining workflow failed. One run I started by hand did finish, in eight minutes.</Point>
+<Point title="We didn’t keep quality results">The repository has the checks but no saved scores, so I can’t say how good the suggestions were.</Point>
+<Point title="The canary fix is untested on a cluster">I made it after the project ended. It needs a full run, from feedback to production.</Point>
+<Point title="The canary test is small">It checks that both models answer one message. It doesn’t check that the answer is any good.</Point>
+</Columns>

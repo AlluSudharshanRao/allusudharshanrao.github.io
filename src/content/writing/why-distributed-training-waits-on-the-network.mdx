@@ -1,0 +1,66 @@
+---
+title: "Why distributed training waits on the network"
+description: "When you train one model on many GPUs, they have to stop after every step and agree on what they learned. The slowest GPU or the slowest link decides how long everyone waits."
+topic: "Training"
+date: 2026-12-26
+order: 3
+plate: "network"
+summary: "Training on many GPUs means they keep stopping to share what they learned. I explain what they send each other, and why one slow link holds everyone up."
+ask: "Do you run training jobs like this? I’d like to hear what slows them down."
+---
+
+import LogLines from '@/components/charts/LogLines.astro';
+import RingSteps from '@/components/charts/RingSteps.astro';
+import WaitSketch from '@/components/charts/WaitSketch.astro';
+
+<Lede>When you train one model on many GPUs, they have to stop after every step and agree on what they learned. The slowest GPU or the slowest link decides how long everyone waits.</Lede>
+
+I haven’t trained a model across thousands of GPUs. This is my explanation of how it works, from papers and from building a tool that reads failed training jobs.
+
+## Everyone has to agree
+
+The simplest way to split training is to give each GPU a full copy of the model and a different part of the data. Each one works out how it would change the model. Those changes are called gradients.
+
+The GPUs saw different data, so their gradients are different too. If each one just used its own, you’d soon have many different models. So they add all the gradients together, and every GPU makes the same change. This happens at every step.
+
+## How they add up without a boss
+
+You could send everything to one GPU and have it do the adding. But then one link carries all the traffic. A better way is a ring. Each GPU only talks to the next one, and passes a small piece at a time. This is called ring all-reduce.
+
+<Figure caption="The starting numbers are made up so you can check the sums. The steps are the real method. A box marks a number that just arrived, and bold means it’s the final total."><RingSteps /></Figure>
+
+With four GPUs it takes six steps, and every link is busy in every step. That’s why it works well for big models. The [Horovod paper](https://arxiv.org/abs/1802.05799) has a good explanation of it.
+
+## The numbers get big
+
+Take a model with 8 billion parameters. At two bytes each, the gradients are 16 GB. With eight GPUs in a ring, each one has to send 28 GB, at every step.
+
+Over a 400 gigabit network link, that’s 0.56 seconds at the very best. If the computing takes one second, more than a third of the time goes to sharing. Real systems hide some of this by starting to share the first gradients while the last ones are still being worked out.
+
+Links inside a server are much faster. NVIDIA lists [900 GB a second](https://www.nvidia.com/en-us/data-center/h100/) for an H100, counting both directions. A 400 gigabit network link is 100, counted the same way. So good systems add up inside each server first, and send less between servers.
+
+## One slow GPU holds up the rest
+
+Nobody can finish adding until everyone has sent their part. So if one GPU is late, all of them wait.
+
+<Figure caption="A sketch of one step, not a measurement."><WaitSketch /></Figure>
+
+Meta saw this while training Llama 3 on up to 16,000 GPUs. [Their paper](https://arxiv.org/abs/2407.21783) says a single slow GPU can hold back thousands of others, and that it often looks like slow communication. They also counted 419 unexpected stops in 54 days. About 78% of those came from confirmed hardware problems.
+
+## The error often points at the wrong GPU
+
+I ran into the same thing when I built [JobDx](/work/jobdx/), my tool for failed GPU jobs. If one GPU crashes, the others don’t know. They keep waiting for its part until they give up. Here’s one of the test cases I wrote for it, shortened:
+
+<Figure><LogLines /></Figure>
+
+The job is reported as a network timeout. But the network was fine. GPU 1 ran out of memory, and GPU 0 was the one left waiting. If you only read the first log, you’d go and check the cables.
+
+## You can see the waiting in the power
+
+A GPU that’s waiting uses less power than one that’s computing. In a big training job they all wait together, so the whole building’s power drops and jumps back together. Meta reports swings of tens of megawatts.
+
+## What I take from this
+
+- A training cluster is only as fast as its slowest part.
+- Faster GPUs don’t help much if the sharing takes just as long as before.
+- When a job times out, look at the GPU that went quiet, not the one that complained.

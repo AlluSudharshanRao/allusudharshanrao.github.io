@@ -1,0 +1,63 @@
+---
+title: "When data centers and the grid share control"
+description: "A data center full of GPUs can change how much power it uses in seconds. Could it use that to help the grid? These are my notes on OpenG2G, a simulator built to test the idea."
+topic: "Paper notes"
+date: 2026-12-26
+order: 5
+plate: "racks"
+summary: "Notes on a paper called OpenG2G, which simulates the two together. It isn’t my work, and the results are theirs."
+ask: "Do you work on this from the grid side? I’d like to learn from you."
+---
+
+import PrecisionTable from '@/components/charts/PrecisionTable.astro';
+import VoltageBars from '@/components/charts/VoltageBars.astro';
+
+<Lede>A data center full of GPUs can change how much power it uses in seconds. Could it use that to help the grid? These are my notes on OpenG2G, a simulator built to test the idea.</Lede>
+
+This isn’t my work. [The paper](https://arxiv.org/abs/2605.05519) is by Jae-Won Chung, Zhirui Liang, Yanyong Mao, Jiasi Chen, Mosharaf Chowdhury and Vladimir Dvorkin, from May 2026. [Their code](https://github.com/gpu2grid/openg2g) is open. I haven’t run it yet, so all results here are theirs.
+
+## The problem
+
+The voltage on a local power network has to stay close to its target. The paper allows 5% either way. When a big user takes more power, the voltage nearby drops. When solar panels produce a lot and nobody needs it, the voltage rises.
+
+A data center is a very big user. But it’s also a flexible one, because it can choose how to run its work.
+
+## The control is the batch size
+
+An LLM server answers many people at once. That number is the batch size. A bigger batch uses more power, and a smaller one uses less. You can change it quickly, without restarting anything.
+
+So the idea is simple. If the voltage is low, make the batches smaller. If it’s high, make them bigger.
+
+I’ve seen a small part of this in [my own recording](/writing/what-an-llm-server-does-to-a-gpu/). Going from one answer at once to ten only raised the power from 445 to 478 watts. So you’d need much bigger batches than mine to help a grid. The paper’s example goes up to 512.
+
+## How the simulator works
+
+- **The data center side** replays real measurements of GPUs running LLMs. It isn’t a guess about how they behave.
+- **The grid side** is OpenDSS, a known simulator for power networks. They use three standard test networks.
+- **In between** sits a controller. It reads the voltages and picks the batch sizes. You can swap in your own.
+
+What I like is that people from both sides can use it. You can test a control idea without owning a data center or a power line.
+
+## Does it help?
+
+They compared three controllers with doing nothing. The first is a simple rule: the further the voltage is off, the harder it reacts. The second learned by trying things in the simulator. The third uses a model of how batch size changes power, speed and voltage.
+
+<Figure caption="Data: Chung et al., Table 6, the mean of 50 simulated hours, in per-unit seconds. In the paper, the controllers are called droop, PPO and OFO."><VoltageBars /></Figure>
+
+All three helped everywhere. The one with a model did best, and cut the problem by 82 to 95%. The simple rule was nearly as good on the smallest network, but did little on the largest.
+
+It isn’t free. On the smallest network, the best controller produced 21% fewer tokens than doing nothing. On the middle one it was 5% fewer, and on the largest it was 10% more. About 2% of the time, answers came slower than the target.
+
+## The model you run changes how much you can help
+
+This was the part I found most interesting. They compared the same large model stored in two ways, with 16-bit and 8-bit numbers.
+
+<Figure caption="Data: Chung et al., Table 8a. Qwen 3 235B on servers with eight H100s, in a data center of about 3 MW."><PrecisionTable /></Figure>
+
+The 8-bit version keeps the GPU busier even with small batches, so its power never gets very low. That leaves less room to move. People usually pick 8-bit to save memory and go faster. Here, it also decides how much you can help the grid.
+
+## What it doesn’t cover
+
+The authors are open about the limits. The grid is simulated. It shows voltages after they settle, so very fast changes are left out. Training jobs are only a fixed background load, not something you can control. And they tested local networks, not the long lines between regions.
+
+The fast part is what I’d like to know more about. In my own recordings, a GPU can jump well above its limit for a fraction of a second. I’d like to see what many of those together do to a local network.

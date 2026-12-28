@@ -1,0 +1,25 @@
+{
+ "source": "JobDx docs/PROJECT.md, results of version 3: 31 cases, three runs each",
+ "rows": [
+  {
+   "name": "JobDx",
+   "right": 89.2,
+   "wrong": 1.1
+  },
+  {
+   "name": "JobDx without the verifier",
+   "right": 94.6,
+   "wrong": 4.3
+  },
+  {
+   "name": "One agent, same tools",
+   "right": 76.3,
+   "wrong": 12.9
+  },
+  {
+   "name": "HolmesGPT",
+   "right": 74.2,
+   "wrong": 20.4
+  }
+ ]
+}
