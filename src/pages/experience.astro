@@ -21,7 +21,8 @@ const jobs = [
     link: ['See the simulator', '/work/gpu-power-simulator/'],
   },
   {
-    title: 'Research Assistant', place: 'National Institute of Technology Sikkim', where: 'Sikkim, India', dates: 'June 2024 to July 2025',
+    title: 'Researcher (voluntary)', place: 'National Institute of Technology Sikkim', where: 'Sikkim, India', dates: 'June 2024 to July 2025',
+    guide: 'Under the guidance of Dr. Md. Sarfaraj Alam Ansari (Department of CSE).',
     say: 'I worked on two problems, and each one became an IEEE paper.',
     points: [
       'I designed a way to balance load in networks run by several controllers, by moving switches between them. It used resources 33.6% better and had 37.3% less imbalance than the methods I compared it with.',
@@ -42,7 +43,7 @@ const jobs = [
     say: 'I worked in R&D on telling how healthy a machine’s bearings are.',
     points: ['I built a pipeline on NASA’s vibration data using FFT and PCA, and compared ARIMA, DBN and LSTM models on it.'],
   },
-] as { title: string; place: string; where: string; dates: string; say: string; points: string[]; link?: [string, string] }[];
+] as { title: string; place: string; where: string; dates: string; guide?: string; say: string; points: string[]; link?: [string, string] }[];
 /** What each one does comes from its repository. "I" is only used for work in my own commits. */
 const hackathons = [
   {
@@ -67,7 +68,7 @@ const hackathons = [
 <Intro plate="network"><h1>Where I’ve worked, and what I built there.</h1></Intro>
 <ol class="cards jobs">
   {jobs.map((j) => <li class:list={['card', { full: j.points.length > 1 && j.link, fold: j.points.length > 2 }]}>
-    <div><p class="date">{j.dates}</p><h2>{j.title}</h2><p class="place">{j.place}<br />{j.where}</p><p class="say">{j.say}</p></div>
+    <div><p class="date">{j.dates}</p><h2>{j.title}</h2><p class="place">{j.place}<br />{j.where}{j.guide && <><br />{j.guide}</>}</p><p class="say">{j.say}</p></div>
     <ul>{j.points.map((p, i) => <li class:list={{ extra: i > 1 }}>{p}</li>)}</ul>
     {j.points.length > 2 && <button type="button" class="rest" aria-expanded="false"><span data-word>Show {j.points.length - 2} more</span><span class="sr"> about {j.title}</span></button>}
     {j.link && <p class="more"><a class="hit" href={j.link[1]}>{j.link[0]}</a></p>}
