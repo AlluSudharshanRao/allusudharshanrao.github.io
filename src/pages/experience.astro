@@ -32,11 +32,8 @@ const jobs = [
   },
   {
     title: 'Software Engineer', place: 'Zessta Software Services', where: 'Hyderabad, India', dates: 'June to August 2024',
-    say: 'I worked on data pipelines and deployment.',
-    points: [
-      'I automated how data is extracted, transformed and checked, which made it about 30% more efficient.',
-      'I put an interview and coding-assessment platform into containers and deployed it on Kubernetes. I also added SonarQube quality checks to its CI/CD pipeline.',
-    ],
+    say: 'I worked on data pipelines and deployment. I built pipelines that extract, transform and check data, using Selenium and Pandas. I wrote the Dockerfiles and Kubernetes manifests to put an interview and coding-assessment platform into containers and deploy it.',
+    points: [],
   },
   {
     title: 'Data Science Intern', place: 'Intellithink Industrial IoT', where: 'Bengaluru, India', dates: 'June to August 2023',
@@ -69,7 +66,7 @@ const hackathons = [
 <ol class="cards jobs">
   {jobs.map((j) => <li class:list={['card', { full: j.points.length > 1 && j.link, fold: j.points.length > 2 }]}>
     <div><p class="date">{j.dates}</p><h2>{j.title}</h2><p class="place">{j.place}<br />{j.where}{j.guide && <><br />{j.guide}</>}</p><p class="say">{j.say}</p></div>
-    <ul>{j.points.map((p, i) => <li class:list={{ extra: i > 1 }}>{p}</li>)}</ul>
+    {j.points.length > 0 && <ul>{j.points.map((p, i) => <li class:list={{ extra: i > 1 }}>{p}</li>)}</ul>}
     {j.points.length > 2 && <button type="button" class="rest" aria-expanded="false"><span data-word>Show {j.points.length - 2} more</span><span class="sr"> about {j.title}</span></button>}
     {j.link && <p class="more"><a class="hit" href={j.link[1]}>{j.link[0]}</a></p>}
   </li>)}
